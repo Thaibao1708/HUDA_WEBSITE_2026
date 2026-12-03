@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { aboutCopy, aboutMilestones } from "./about-copy";
 import styles from "./page.module.css";
 
 const stories = [
@@ -11,7 +12,7 @@ const stories = [
     image: "/images/about-milestone.webp",
     mobileImage: "/images/about-milestone-mobile.webp",
     alt: "Các phiên bản lon HUDA trong hành trình hơn 30 năm gắn kết với miền Trung",
-    copy: "Ra đời năm 1990 tại Huế, HUDA đã trải qua hơn ba thập kỷ hình thành và phát triển, từng bước trở thành thương hiệu bia gắn liền với đời sống và văn hóa của người dân miền Trung.",
+    copy: aboutCopy.history,
     milestones: true,
   },
   {
@@ -20,7 +21,7 @@ const stories = [
     image: "/images/about-values.webp",
     mobileImage: "/images/about-values-mobile.webp",
     alt: "HUDA đồng hành và sẻ chia cùng cộng đồng miền Trung",
-    copy: "Đậm tình miền Trung — thông điệp gắn HUDA với con người và văn hoá miền Trung.",
+    copy: aboutCopy.values,
     milestones: false,
   },
   {
@@ -29,7 +30,7 @@ const stories = [
     image: "/images/about-positioning.webp",
     mobileImage: "/images/about-positioning-mobile.webp",
     alt: "Dây chuyền sản xuất bia HUDA tại nhà máy Phú Bài, Huế",
-    copy: "Thương hiệu bia của miền Trung, nấu tại nhà máy Phú Bài, Huế.",
+    copy: aboutCopy.positioning,
     milestones: false,
   },
 ] as const;
@@ -67,10 +68,7 @@ export default function AboutPage() {
                   <h3 id={"id" in story ? story.id : undefined} tabIndex={"id" in story ? -1 : undefined}>{story.title}</h3>
                   {story.milestones ? (
                     <p className={styles.mobileMilestones}>
-                      <span><b>1990</b> HUDA ra đời tại Huế.</span>
-                      <span><b>1994</b> Carlsberg trở thành cổ đông.</span>
-                      <span><b>2011</b> Carlsberg sở hữu toàn bộ cổ phần.</span>
-                      <span><b>2018</b> HUDA Ice Blast ra mắt tại Festival Huế.</span>
+                      {aboutMilestones.map(([year, copy]) => <span key={year}><b>{year}</b> {copy}</span>)}
                     </p>
                   ) : null}
                   <p className={story.milestones ? styles.desktopCopy : undefined}>{story.copy}</p>

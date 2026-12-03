@@ -115,7 +115,7 @@ export function SiteHeader({ onLight = false, activeSection, variant }: { onLigh
           </nav>
           <p className={styles.tabletLabel}>Trang phổ biến</p>
           <nav className={styles.popular} aria-label="Trang phổ biến">
-            {[["Sản phẩm", "/san-pham/"], ["Về HUDA", "/ve-huda/"], ["Đậm tình miền Trung", "/ve-huda/#history-title"], ["Tin tức & hoạt động", "/tin-tuc/"]].map(([label, href], index) => (
+            {[["Sản phẩm", "/san-pham/"], ["Về HUDA", "/ve-huda/"], ["Đậm tình miền Trung", "/ve-huda/#gia-tri"], ["Tin tức & hoạt động", "/tin-tuc/"]].map(([label, href], index) => (
               <Link key={href} className={index === 2 ? styles.tabletLabel : undefined} href={href} onClick={closeDialog}>{label}<span aria-hidden="true">→</span></Link>
             ))}
           </nav>

@@ -1,6 +1,7 @@
 import { products } from "../san-pham/products";
 import { articleCopy } from "../tin-tuc/[slug]/article-copy";
 import { news, newsHref, newsImage } from "../tin-tuc/news";
+import { aboutCopy, aboutMilestones } from "../ve-huda/about-copy";
 import { normalizeSearch } from "./normalize";
 
 type Result = {
@@ -13,9 +14,9 @@ type Result = {
 };
 
 const stories: Result[] = [
-  { type: "Câu chuyện", title: "Từ Huế, một thương hiệu của miền Trung", summary: "Ra đời năm 1990 tại Huế, HUDA gắn liền với đời sống và văn hóa miền Trung.", image: "/images/search/hue.webp", href: "/ve-huda/#history-title", content: "Về HUDA Lịch sử hình thành Dấu mốc Đậm tình miền Trung Carlsberg" },
-  { type: "Câu chuyện", title: "Nhà máy Phú Bài, nơi HUDA được nấu", summary: "Thương hiệu bia của miền Trung, nấu tại nhà máy Phú Bài, Huế.", image: "/images/search/brewery.webp", href: "/ve-huda/#dinh-vi", content: "Về HUDA Định vị" },
-  { type: "Câu chuyện", title: "Đậm tình miền Trung", summary: "Thông điệp gắn HUDA với con người và văn hoá miền Trung.", image: "/images/about-values.webp", href: "/ve-huda/#gia-tri", content: "Về HUDA Giá trị" },
+  { type: "Câu chuyện", title: "Từ Huế, một thương hiệu của miền Trung", summary: "Ra đời năm 1990 tại Huế, HUDA gắn liền với đời sống và văn hóa miền Trung.", image: "/images/search/hue.webp", href: "/ve-huda/#history-title", content: `Về HUDA Lịch sử hình thành Dấu mốc ${aboutCopy.history} ${aboutMilestones.flat().join(" ")}` },
+  { type: "Câu chuyện", title: "Nhà máy Phú Bài, nơi HUDA được nấu", summary: aboutCopy.positioning, image: "/images/search/brewery.webp", href: "/ve-huda/#dinh-vi", content: "Về HUDA Định vị" },
+  { type: "Câu chuyện", title: "Đậm tình miền Trung", summary: aboutCopy.values, image: "/images/about-values.webp", href: "/ve-huda/#gia-tri", content: "Về HUDA Giá trị" },
 ];
 
 const productImages: Partial<Record<string, string>> = {

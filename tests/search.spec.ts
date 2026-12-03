@@ -76,6 +76,16 @@ test("phân trang sáu kết quả, lọc loại và mở đúng nguồn Về HU
   await expect(page).toHaveURL("/tin-tuc/huda-ice-blast-2018/");
 });
 
+test("tìm mốc lịch sử Về HUDA và mở đúng mục từ gợi ý tablet", async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await enter(page, "/tim-kiem/?q=2011+Carlsberg");
+  await expect(page.getByRole("link", { name: /Xem chi tiết: Từ Huế/ })).toBeVisible();
+  await page.getByRole("button", { name: "Tìm kiếm", exact: true }).click();
+  await page.getByRole("navigation", { name: "Trang phổ biến" }).getByRole("link", { name: "Đậm tình miền Trung" }).click();
+  await expect(page).toHaveURL("/ve-huda/#gia-tri");
+  await expect(page.getByRole("heading", { name: "Giá trị", exact: true })).toBeInViewport();
+});
+
 test("hiển thị mặc định, không có kết quả và xóa từ khóa", async ({ page }) => {
   await enter(page, "/tim-kiem/");
   await expect(page.getByRole("heading", { name: "Nhập từ khóa để tìm kiếm" })).toBeVisible();
@@ -145,6 +155,8 @@ for (const width of [390, 768, 1920]) {
     const dialog = page.getByRole("dialog", { name: "Tìm kiếm" });
     await expect(dialog.getByRole("searchbox")).toBeFocused();
     expect((await dialog.boundingBox())!.width).toBeLessThanOrEqual(width);
+    const close = dialog.getByRole("button", { name: "Đóng tìm kiếm" });
+    expect((await close.boundingBox())!.width).toBeGreaterThanOrEqual(44);
     expect((await new AxeBuilder({ page }).include('dialog[aria-label="Tìm kiếm"]').analyze()).violations).toEqual([]);
     await page.screenshot({ path: testInfo.outputPath("overlay.png") });
     if (width === 390) await page.setViewportSize({ width, height: 320 });
@@ -152,8 +164,8 @@ for (const width of [390, 768, 1920]) {
     await page.keyboard.press("Shift+Tab");
     await expect(dialog.getByRole("link", { name: "Tin tức & hoạt động" })).toBeInViewport();
     await page.keyboard.press("Tab");
-    await expect(dialog.getByRole("button", { name: "Đóng tìm kiếm" })).toBeInViewport();
-    await dialog.getByRole("button", { name: "Đóng tìm kiếm" }).press("Enter");
+    await expect(close).toBeInViewport();
+    await close.press("Enter");
     await expect(opener).toBeFocused();
   });
 }
