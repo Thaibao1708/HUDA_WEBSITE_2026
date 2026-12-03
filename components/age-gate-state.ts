@@ -4,7 +4,7 @@ export function isAdultDecisionValid(value: string | null, now = Date.now()) {
   if (!value) return false;
   try {
     const decision = JSON.parse(value) as { expiresAt?: unknown };
-    return typeof decision.expiresAt === "number" && decision.expiresAt > now;
+    return typeof decision.expiresAt === "number" && Number.isFinite(decision.expiresAt) && decision.expiresAt > now;
   } catch {
     return false;
   }

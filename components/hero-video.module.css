@@ -1,5 +1,6 @@
 .video { position: absolute; inset: -28px 0; width: 100%; height: calc(100% + 56px); object-fit: cover; transform: scale(1.04); will-change: transform; }
 .controls { position: absolute; z-index: 3; right: 28px; bottom: 28px; display: flex; gap: 8px; }
 .controls button { display: grid; width: 48px; height: 48px; border: 1px solid rgb(255 255 255 / 75%); border-radius: 50%; color: white; background: rgb(0 0 0 / 35%); cursor: pointer; place-items: center; }
+.controls span { padding: 8px 12px; border-radius: 999px; background: #004727; color: white; }
 @media (max-width: 767px) { .controls { right: 20px; bottom: 20px; } .controls button { width: 42px; height: 42px; } }
 @media (prefers-reduced-motion: reduce) { .video { inset: 0; height: 100%; transform: none !important; } }

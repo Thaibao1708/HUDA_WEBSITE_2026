@@ -7,19 +7,27 @@ export function HeroVideo() {
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
+  const [unavailable, setUnavailable] = useState(false);
 
   useEffect(() => {
     const media = video.current;
     if (!media) return;
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-    if (reducedMotion.matches) { media.removeAttribute("autoplay"); media.pause(); }
-    else media.play().catch(() => setPlaying(false));
+    if (!reducedMotion.matches) media.play().catch(() => setPlaying(false));
 
     const parallax = () => {
-      if (!reducedMotion.matches) media.style.transform = `translateY(${Math.min(scrollY * 0.04, 28)}px) scale(1.04)`;
+      media.style.transform = reducedMotion.matches ? "" : `translateY(${Math.min(scrollY * 0.04, 28)}px) scale(1.04)`;
     };
+    const onMotionChange = () => {
+      if (reducedMotion.matches) media.pause();
+      parallax();
+    };
+    reducedMotion.addEventListener("change", onMotionChange);
     addEventListener("scroll", parallax, { passive: true });
-    return () => removeEventListener("scroll", parallax);
+    return () => {
+      removeEventListener("scroll", parallax);
+      reducedMotion.removeEventListener("change", onMotionChange);
+    };
   }, []);
 
   const togglePlaying = async () => {
@@ -38,15 +46,12 @@ export function HeroVideo() {
   };
 
   return <>
-    <video ref={video} data-testid="hero-video" className={styles.video} autoPlay muted loop playsInline poster="/images/home-hero-mobile.webp" onPlay={() => {
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) video.current?.pause();
-      else setPlaying(true);
-    }} onPause={() => setPlaying(false)} onError={() => setPlaying(false)}>
-      <source src="/video/home-hero.mp4" type="video/mp4" />
-    </video>
+    <video ref={video} data-testid="hero-video" className={styles.video} src="/video/home-hero.mp4" muted loop playsInline poster="/images/home-hero-mobile.webp" onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => { setPlaying(false); setUnavailable(true); }} />
     <div className={styles.controls} aria-label="Điều khiển video">
-      <button type="button" aria-label={playing ? "Tạm dừng video" : "Phát video"} onClick={togglePlaying}>{playing ? "Ⅱ" : "▶"}</button>
-      <button type="button" aria-label={muted ? "Bật âm thanh" : "Tắt âm thanh"} onClick={toggleMuted}>{muted ? "🔇" : "🔊"}</button>
+      {unavailable ? <span role="status">Không thể phát video</span> : <>
+        <button type="button" aria-label={playing ? "Tạm dừng video" : "Phát video"} onClick={togglePlaying}>{playing ? "Ⅱ" : "▶"}</button>
+        <button type="button" aria-label={muted ? "Bật âm thanh" : "Tắt âm thanh"} onClick={toggleMuted}>{muted ? "🔇" : "🔊"}</button>
+      </>}
     </div>
   </>;
 }

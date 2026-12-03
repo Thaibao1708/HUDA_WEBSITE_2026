@@ -6,27 +6,48 @@ import { useEffect, useRef, useState } from "react";
 import { AGE_GATE_DURATION_MS, isAdultDecisionValid } from "./age-gate-state";
 import styles from "./age-gate.module.css";
 
-type GateState = "question" | "underage" | "allowed";
+type GateState = "question" | "underage" | "confirmed" | "allowed";
 
 export function AgeGate({ children }: { children: ReactNode }) {
   const [state, setState] = useState<GateState>("question");
   const dialog = useRef<HTMLDialogElement>(null);
   const adultButton = useRef<HTMLButtonElement>(null);
   const exitLink = useRef<HTMLAnchorElement>(null);
+  const continueButton = useRef<HTMLButtonElement>(null);
+  const headingContainer = useRef<HTMLDivElement>(null);
+  const confirmed = useRef(false);
+
+  useEffect(() => {
+    const modal = dialog.current;
+    if (modal && !modal.matches(":modal")) {
+      modal.removeAttribute("open");
+      modal.showModal();
+    }
+  }, []);
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      if (sessionStorage.getItem("huda-underage") === "true") setState("underage");
-      else if (isAdultDecisionValid(localStorage.getItem("huda-age-gate"))) setState("allowed");
+      try {
+        if (sessionStorage.getItem("huda-underage") === "true") {
+          setState("underage");
+          return;
+        }
+      } catch { /* Local storage can still be available. */ }
+      try {
+        if (isAdultDecisionValid(localStorage.getItem("huda-age-gate"))) setState("allowed");
+      } catch { /* Without storage, ask on every visit. */ }
     });
     return () => cancelAnimationFrame(frame);
   }, []);
 
   useEffect(() => {
-    if (state === "question" || state === "underage") {
-      if (state === "question") adultButton.current?.focus();
-      else exitLink.current?.focus();
-    }
+    if (state === "question") adultButton.current?.focus();
+    else if (state === "underage") exitLink.current?.focus();
+    else if (state === "confirmed") {
+      continueButton.current?.focus();
+      const timer = window.setTimeout(() => setState("allowed"), 1500);
+      return () => window.clearTimeout(timer);
+    } else if (confirmed.current) headingContainer.current?.querySelector("h1")?.focus();
   }, [state]);
 
 
@@ -41,14 +62,15 @@ export function AgeGate({ children }: { children: ReactNode }) {
   };
 
   const allow = () => {
-    localStorage.setItem("huda-age-gate", JSON.stringify({ expiresAt: Date.now() + AGE_GATE_DURATION_MS }));
-    sessionStorage.removeItem("huda-underage");
-    setState("allowed");
+    try { localStorage.setItem("huda-age-gate", JSON.stringify({ expiresAt: Date.now() + AGE_GATE_DURATION_MS })); }
+    catch { /* Keep this decision in memory. */ }
+    confirmed.current = true;
+    setState("confirmed");
   };
 
   const deny = () => {
-    localStorage.removeItem("huda-age-gate");
-    sessionStorage.setItem("huda-underage", "true");
+    try { sessionStorage.setItem("huda-underage", "true"); }
+    catch { /* Keep this decision in memory. */ }
     setState("underage");
   };
 
@@ -57,14 +79,18 @@ export function AgeGate({ children }: { children: ReactNode }) {
       <section className={styles.card}>
         <Image src="/images/home-logo.webp" alt="HUDA" width={120} height={80} priority />
         {state === "question" ? <>
-          <p className={styles.eyebrow}>NỘI DUNG DÀNH CHO NGƯỜI TỪ ĐỦ 18 TUỔI</p>
-          <h2>Bạn đã đủ 18 tuổi?</h2>
-          <p>Vui lòng xác nhận độ tuổi để tiếp tục khám phá HUDA.</p>
+          <p className={styles.eyebrow}>DÀNH CHO NGƯỜI TỪ ĐỦ 18 TUỔI</p>
+          <h2>Bạn đã đủ 18 tuổi chưa?</h2>
+          <p>Website này có thông tin về sản phẩm bia và chỉ dành cho người từ đủ 18 tuổi trở lên. Vui lòng xác nhận độ tuổi để tiếp tục.</p>
           <div className={styles.actions}>
-            <button ref={adultButton} className={styles.primary} type="button" onClick={allow}>Tôi đã đủ 18 tuổi <span>↗</span></button>
+            <button ref={adultButton} className={styles.primary} type="button" onClick={allow}>Tôi đủ 18 tuổi <span aria-hidden="true">↗</span></button>
             <button className={styles.secondary} type="button" onClick={deny}>Tôi chưa đủ 18 tuổi <span>↗</span></button>
           </div>
-          <small>Bằng việc tiếp tục, bạn xác nhận mình đủ tuổi hợp pháp để xem nội dung về đồ uống có cồn.</small>
+        </> : state === "confirmed" ? <>
+          <p className={styles.eyebrow}>XÁC NHẬN THÀNH CÔNG</p>
+          <h2>Cảm ơn bạn!</h2>
+          <p>Đang đưa bạn vào website...</p>
+          <button ref={continueButton} className={styles.primary} type="button" onClick={() => setState("allowed")}>Tự động chuyển tới Trang chủ</button>
         </> : <>
           <p className={styles.eyebrow}>CHƯA THỂ TRUY CẬP</p>
           <h2>Rất tiếc, bạn chưa thể truy cập</h2>
@@ -74,6 +100,6 @@ export function AgeGate({ children }: { children: ReactNode }) {
         </>}
       </section>
     </dialog>}
-    <div inert={state !== "allowed" ? true : undefined} aria-hidden={state !== "allowed"}>{children}</div>
+    {state === "allowed" && <div ref={headingContainer}>{children}</div>}
   </>;
 }

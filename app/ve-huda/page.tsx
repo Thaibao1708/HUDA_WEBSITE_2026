@@ -47,7 +47,7 @@ export default function AboutPage() {
         </nav>
         <div className={styles.heroTitle}>
           <Image src="/images/about-flourish.svg" alt="" width={510} height={52} aria-hidden="true" />
-          <h1 id="about-title">Về HUDA</h1>
+          <h1 id="about-title" tabIndex={-1}>Về HUDA</h1>
         </div>
       </section>
 

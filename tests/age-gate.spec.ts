@@ -11,4 +11,5 @@ test("adult decision is valid through exactly 30 days and invalid after", () => 
   expect(isAdultDecisionValid(null, now)).toBe(false);
   expect(isAdultDecisionValid("{}", now)).toBe(false);
   expect(isAdultDecisionValid('{"expiresAt":"later"}', now)).toBe(false);
+  expect(isAdultDecisionValid('{"expiresAt":1e309}', now)).toBe(false);
 });

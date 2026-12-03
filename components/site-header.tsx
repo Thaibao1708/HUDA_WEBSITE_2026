@@ -58,7 +58,7 @@ export function SiteHeader() {
   };
 
   return (
-    <header className={styles.header}>
+    <header role="banner" className={styles.header}>
       <Link href="/ve-huda" className={styles.logoLink} aria-label="HUDA — trang Về HUDA">
         <Image src="/images/huda-logo.webp" alt="HUDA" width={120} height={80} priority />
       </Link>

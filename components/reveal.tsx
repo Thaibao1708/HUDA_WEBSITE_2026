@@ -21,5 +21,5 @@ export function Reveal({ children }: { children: ReactNode }) {
     return () => observer.disconnect();
   }, []);
 
-  return <div ref={ref} className={visible ? styles.visible : styles.reveal}>{children}</div>;
+  return <div ref={ref} className={visible ? styles.visible : undefined}>{children}</div>;
 }

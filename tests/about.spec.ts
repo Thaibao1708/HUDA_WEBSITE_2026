@@ -1,6 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("huda-age-gate", JSON.stringify({ expiresAt: Date.now() + 60_000 })));
+});
+
 test("khách truy cập xem app shell và đầy đủ nội dung Về HUDA từ static route", async ({ page }) => {
   const response = await page.goto("/ve-huda/");
 
