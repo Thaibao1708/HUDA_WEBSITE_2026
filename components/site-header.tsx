@@ -74,7 +74,7 @@ export function SiteHeader({ onLight = false, activeSection }: { onLight?: boole
           <Image src="/images/search.svg" alt="" width={22} height={22} />
         </Link>
         <Link href="/lien-he" className={styles.contact}>Liên hệ <span aria-hidden="true">↗</span></Link>
-        <Link href="/tim-diem-ban" className={styles.store}>Tìm điểm bán <span aria-hidden="true">↗</span></Link>
+        {activeSection !== "/tim-diem-ban" && <Link href="/tim-diem-ban" className={styles.store}>Tìm điểm bán <span aria-hidden="true">↗</span></Link>}
         <button
           ref={menuButton}
           className={styles.menuButton}
@@ -99,7 +99,7 @@ export function SiteHeader({ onLight = false, activeSection }: { onLight?: boole
               <Link key={href} href={href} onClick={closeMenu} aria-current={activeSection === href ? "true" : undefined}>{label}</Link>
             ))}
             <Link href="/lien-he" onClick={closeMenu}>Liên hệ</Link>
-            <Link href="/tim-diem-ban" onClick={closeMenu}>Tìm điểm bán</Link>
+            <Link href="/tim-diem-ban" onClick={closeMenu} aria-current={activeSection === "/tim-diem-ban" ? "page" : undefined}>Tìm điểm bán</Link>
           </nav>
         </dialog>
       )}
