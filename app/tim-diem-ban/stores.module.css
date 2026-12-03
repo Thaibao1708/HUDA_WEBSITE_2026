@@ -59,7 +59,9 @@
 .heroEmpty { min-height: 728px; }
 .container { width: min(calc(100% - 2 * clamp(40px, 12.5vw, 240px)), 1440px); margin-inline: auto; }
 .store { display: grid; grid-template-columns: 36% 33.4% auto; align-items: start; border-top: 1px solid var(--neutral-4); padding: 43px 0 68px; min-height: 230px; }
-.store:last-child { border-bottom: 1px solid var(--neutral-4); }
+.more { display: flex; justify-content: center; padding-top: 60px; border-top: 1px solid var(--neutral-4); }
+.placeholder:disabled { background: transparent; color: var(--neutral-3); border: 1px solid currentColor; padding-block: 5px; min-width: 238px; justify-content: space-between; cursor: default; }
+.placeholder .arrow { border: 1px solid var(--neutral-4); }
 .dataNote { display: none; }
 .store h2 { margin: 0 0 7px; max-width: 410px; font-weight: 300; font-size: clamp(30px, 2.5vw, 48px); line-height: 1.2; }
 .chip { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid #a5a5a5; border-radius: var(--radius-pill); color: var(--neutral-3); font-size: 13px; }
@@ -70,7 +72,7 @@
 .empty { min-height: 452px; padding: 30px 0 100px; }
 .empty h2 { margin: 0 0 16px; }
 .empty p { max-width: 420px; margin: 0 0 52px; font-size: 20px; }
-.cta { min-height: 1113px; position: relative; padding: 110px 0 320px; }
+.cta { min-height: 1003px; position: relative; padding: 0 0 320px; }
 .cta h2 { margin: 0 0 80px; font-size: clamp(48px, 5.42vw, 104px); font-weight: 400; line-height: 1.09; }
 .quote { display: block; height: 100px; color: var(--primary); font-size: 170px; font-weight: 300; line-height: 1; }
 .ctaArt { position: absolute; inset: auto 0 0; display: flex; align-items: center; justify-content: end; gap: 3%; pointer-events: none; }
@@ -134,6 +136,7 @@
   .filters select { padding-inline: 16px 34px; background-position: right 12px center; }
   .store { display: grid; grid-template-columns: 1fr; gap: 14px; padding: 24px 28px; border: 1px solid var(--neutral-4); border-radius: var(--radius-2); margin-block: 16px; }
   .store { min-height: 268px; }
+  .more { border: 0; padding: 24px 0; }
 
   .details { max-width: none; }
   .details p { margin-bottom: 12px; }
@@ -174,6 +177,7 @@
   .heroArt picture:last-child { width: min(44%, 170px); top: 98px; left: 3%; }
   .store { padding: 23px 0; margin: 0; border: 0; border-bottom: 1px solid var(--neutral-4); border-radius: 0; min-height: 293px; }
   .store h2 { font-size: 24px; }
+  .more { justify-content: start; }
   .pin { width: 44px; min-height: 44px; justify-content: start; border: 0; }
   .pin img { width: 32px; height: 32px; }
   .pin span { display: none; }

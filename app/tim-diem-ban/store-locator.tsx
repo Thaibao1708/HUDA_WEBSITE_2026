@@ -120,7 +120,6 @@ export function StoreLocator() {
     </section> : <>
       <section className={styles.container} aria-label="Danh sách điểm bán">
         <p className={styles.dataNote}>Chỉ hiển thị điểm bán có dữ liệu được xác thực.</p>
-        {/* ponytail: Figma shows four named records and no next page; add pagination when more records are supplied. */}
         {results.map((store) => <article key={store.name} className={styles.store}>
           <div><h2>{store.name}</h2><span className={styles.chip}>{store.city}</span></div>
           <div className={styles.details}>
@@ -133,6 +132,8 @@ export function StoreLocator() {
               <Image src="/images/stores/pin.svg" alt="" width={48} height={48} /></picture><span>Mở bản đồ</span>
           </button>
         </article>)}
+        {/* ponytail: four records only; enable pagination when more verified stores are supplied. */}
+        <div className={styles.more}><button className={`${styles.button} ${styles.placeholder}`} type="button" disabled>Xem thêm điểm bán <Arrow green /></button></div>
       </section>
       <section className={`${styles.container} ${styles.cta}`} aria-labelledby="store-contact">
         <span className={styles.quote} aria-hidden="true">“</span>

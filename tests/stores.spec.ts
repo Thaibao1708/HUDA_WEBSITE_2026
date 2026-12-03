@@ -11,6 +11,9 @@ test("store filters apply city and district and recover from the empty state", a
   const submit = main.getByRole("button", { name: "Tìm điểm bán", exact: true });
   const names = () => main.getByRole("article").getByRole("heading");
   await expect(names()).toHaveText(["WinMart & WinMart+", "Nhà phân phối Hoa Dung", "Nhà phân phối Nam Hưng", "Co.opmart"]);
+  const more = main.getByRole("button", { name: "Xem thêm điểm bán" });
+  await expect(more).toBeVisible();
+  await expect(more).toBeDisabled();
   await city.selectOption({ label: "Thành phố Đà Nẵng" });
   await district.selectOption({ label: "Hải Châu" });
   await submit.press("Enter");
@@ -20,6 +23,7 @@ test("store filters apply city and district and recover from the empty state", a
   await expect(district).toHaveValue("");
   await submit.click();
   await expect(names()).toHaveCount(0);
+  await expect(more).toHaveCount(0);
   await expect(main.getByText(/Hiện chưa có thông tin điểm bán xác thực/)).toBeVisible();
   await expect(main.getByRole("link", { name: "Liên hệ với HUDA" })).toHaveAttribute("href", "/lien-he/");
   await city.selectOption({ label: "Tỉnh Quảng Trị" });
