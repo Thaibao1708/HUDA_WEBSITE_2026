@@ -29,9 +29,15 @@ createServer((request, response) => {
   if (!existsSync(file)) {
     response.writeHead(404, { "Content-Type": types[".html"] });
     createReadStream(join(root, "404.html")).pipe(response);
+    const fallback = join(root, "404.html");
+    if (existsSync(fallback)) {
+      response.writeHead(404, { "Content-Type": types[".html"] });
+      createReadStream(fallback).pipe(response);
+    } else response.writeHead(404).end("Not found");
     return;
   }
 
   response.writeHead(200, { "Content-Type": types[extname(file)] ?? "application/octet-stream" });
   createReadStream(file).pipe(response);
 }).listen(port, "127.0.0.1");
+}).listen(Number(process.env.TEST_PORT ?? 4173), "127.0.0.1");

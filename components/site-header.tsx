@@ -12,6 +12,7 @@ const navigation = [
 ] as const;
 
 export function SiteHeader({ variant = "overlay" }: { variant?: "overlay" | "light" | "catalog" }) {
+export function SiteHeader({ onLight = false, activeSection }: { onLight?: boolean; activeSection?: string }) {
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -59,13 +60,14 @@ export function SiteHeader({ variant = "overlay" }: { variant?: "overlay" | "lig
 
   return (
     <header role="banner" className={`${styles.header} ${styles[variant] ?? ""}`}>
+    <header role="banner" className={onLight ? `${styles.header} ${styles.onLight}` : styles.header}>
       <Link href="/ve-huda" className={styles.logoLink} aria-label="HUDA — trang Về HUDA">
         <Image src="/images/huda-logo.webp" alt="HUDA" width={120} height={80} priority />
       </Link>
 
       <nav className={styles.desktopNav} aria-label="Điều hướng chính">
         {navigation.map(([label, href]) => (
-          <Link key={href} href={href}>{label}</Link>
+          <Link key={href} href={href} aria-current={activeSection === href ? "true" : undefined}>{label}</Link>
         ))}
       </nav>
 
@@ -74,7 +76,7 @@ export function SiteHeader({ variant = "overlay" }: { variant?: "overlay" | "lig
           <Image src="/images/search.svg" alt="" width={22} height={22} />
         </Link>
         <Link href="/lien-he" className={styles.contact}>Liên hệ <span aria-hidden="true">↗</span></Link>
-        <Link href="/tim-diem-ban" className={styles.store}>Tìm điểm bán <span aria-hidden="true">↗</span></Link>
+        {activeSection !== "/tim-diem-ban" && <Link href="/tim-diem-ban" className={styles.store}>Tìm điểm bán <span aria-hidden="true">↗</span></Link>}
         <button
           ref={menuButton}
           className={styles.menuButton}
@@ -96,10 +98,10 @@ export function SiteHeader({ variant = "overlay" }: { variant?: "overlay" | "lig
           </div>
           <nav aria-label="Điều hướng mobile">
             {navigation.map(([label, href]) => (
-              <Link key={href} href={href} onClick={closeMenu}>{label}</Link>
+              <Link key={href} href={href} onClick={closeMenu} aria-current={activeSection === href ? "true" : undefined}>{label}</Link>
             ))}
             <Link href="/lien-he" onClick={closeMenu}>Liên hệ</Link>
-            <Link href="/tim-diem-ban" onClick={closeMenu}>Tìm điểm bán</Link>
+            <Link href="/tim-diem-ban" onClick={closeMenu} aria-current={activeSection === "/tim-diem-ban" ? "page" : undefined}>Tìm điểm bán</Link>
           </nav>
         </dialog>
       )}
