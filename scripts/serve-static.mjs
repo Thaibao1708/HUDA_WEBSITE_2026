@@ -3,6 +3,7 @@ import { createServer } from "node:http";
 import { extname, join, normalize } from "node:path";
 
 const root = join(process.cwd(), "out");
+const port = Number(process.env.TEST_PORT ?? 4173);
 const types = {
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
@@ -26,10 +27,11 @@ createServer((request, response) => {
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
   if (!existsSync(file) && existsSync(`${file}.html`)) file = `${file}.html`;
   if (!existsSync(file)) {
-    response.writeHead(404).end("Not found");
+    response.writeHead(404, { "Content-Type": types[".html"] });
+    createReadStream(join(root, "404.html")).pipe(response);
     return;
   }
 
   response.writeHead(200, { "Content-Type": types[extname(file)] ?? "application/octet-stream" });
   createReadStream(file).pipe(response);
-}).listen(4173, "127.0.0.1");
+}).listen(port, "127.0.0.1");

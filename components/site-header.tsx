@@ -11,7 +11,7 @@ const navigation = [
   ["Tin tức & hoạt động", "/tin-tuc"],
 ] as const;
 
-export function SiteHeader() {
+export function SiteHeader({ variant = "overlay" }: { variant?: "overlay" | "light" | "catalog" }) {
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -58,7 +58,7 @@ export function SiteHeader() {
   };
 
   return (
-    <header role="banner" className={styles.header}>
+    <header role="banner" className={`${styles.header} ${styles[variant] ?? ""}`}>
       <Link href="/ve-huda" className={styles.logoLink} aria-label="HUDA — trang Về HUDA">
         <Image src="/images/huda-logo.webp" alt="HUDA" width={120} height={80} priority />
       </Link>

@@ -91,6 +91,12 @@
 .menuButton,
 .mobileMenu { display: none; }
 
+.light { position: relative; align-items: center; height: 96px; color: var(--black); }
+.light .store { color: var(--white) !important; background: var(--primary); }
+.light .store span { color: var(--primary); background: var(--white); }
+.light .contact, .light .search { border-color: #a5a5a5; }
+.light .search img { filter: brightness(0); }
+
 @media (max-width: 1023px) {
   .header {
     height: 72px;
@@ -176,4 +182,14 @@
   .header { padding-inline: 40px; }
   .desktopNav { gap: 24px; }
   .contact { display: none; }
+}
+
+@media (768px <= width < 1024px) {
+  .catalog { position: relative; color: var(--black); }
+  .light, .catalog { padding-inline: 32px; }
+  .light .store, .catalog .store { display: flex; }
+  .catalog .store { color: var(--white) !important; background: var(--primary); }
+  .catalog .store span { color: var(--primary); background: var(--white); }
+  .catalog .search { border-color: #a5a5a5; }
+  .catalog .search img { filter: brightness(0); }
 }
