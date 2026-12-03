@@ -177,3 +177,24 @@
   .desktopNav { gap: 24px; }
   .contact { display: none; }
 }
+
+.onLight {
+  position: relative;
+  height: 96px;
+  align-items: center;
+  padding-block: 0;
+  color: var(--black);
+}
+
+.onLight .desktopNav [aria-current] { color: var(--primary); }
+.onLight .mobileMenu [aria-current] { font-weight: 600; }
+.onLight .contact, .onLight .search { border-color: #a5a5a5; }
+.onLight .search img { filter: brightness(0); }
+.onLight .store { background: var(--primary); color: var(--white) !important; }
+.onLight .store span { background: var(--white); color: var(--primary); }
+.onLight :is(a, button):focus-visible { outline-color: var(--primary); }
+.onLight .mobileMenu :is(a, button):focus-visible { outline-color: var(--secondary); }
+
+@media (width < 1024px) {
+  .onLight { height: 72px; padding-inline: var(--grid-margin); }
+}
