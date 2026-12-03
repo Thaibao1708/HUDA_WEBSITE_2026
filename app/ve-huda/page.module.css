@@ -1,0 +1,130 @@
+.hero {
+  position: relative;
+  height: 1010px;
+  margin: 10px 10px 0;
+  overflow: hidden;
+  border-radius: 35px;
+  color: var(--white);
+}
+
+.heroImage { object-fit: cover; }
+.overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(6 28 20 / 35%) 0%, transparent 22% 48%, rgb(6 28 20 / 66%) 100%); }
+.breadcrumb { display: none; }
+
+.heroTitle {
+  position: absolute;
+  z-index: 2;
+  left: 16px;
+  bottom: 27px;
+}
+
+.heroTitle > img { position: absolute; left: -16px; bottom: 44px; width: 510px; max-width: none; }
+.heroTitle h1 { position: relative; margin: 0; font-size: clamp(120px, 9.9vw, var(--type-heading-hero)); font-weight: 400; line-height: 1.02; letter-spacing: -.045em; }
+
+.history { padding-bottom: 0; }
+.history > h2 {
+  width: min(1440px, calc(100% - 80px));
+  margin: 0 auto;
+  padding: 70px 0;
+  font-size: clamp(52px, 4.6vw, var(--type-heading-section));
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.stories { width: min(1440px, calc(100% - 80px)); margin: 0 auto; }
+.stories > div { padding-bottom: 80px; }
+.story { position: relative; display: flex; align-items: center; overflow: hidden; border-radius: 35px; }
+.storyPicture { position: relative; flex: 0 0 49%; height: 560px; }
+.storyPicture img { object-fit: cover; }
+.storyText {
+  display: flex;
+  flex: 0 0 53%;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 667px;
+  padding: 80px 48px;
+  color: var(--white);
+  background: var(--primary);
+}
+.storyText h3 { margin: 0 0 80px; font-size: var(--type-heading-card); font-weight: 400; line-height: 1.1; }
+.storyText p { max-width: 620px; margin: 0; font-size: var(--type-body-large); font-weight: 300; line-height: 30px; }
+.story1 .storyText { order: -1; min-height: 559px; background: #007a3d; }
+.story1 .storyPicture { height: 480px; }
+.story2 .storyText { background: linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%)), #007a3d; }
+.story3 .storyText { order: -1; min-height: 697px; background: linear-gradient(rgb(0 0 0 / 60%), rgb(0 0 0 / 60%)), #007a3d; }
+.mobileMilestones { display: none; }
+
+@media (max-width: 767px) {
+  .hero {
+    height: 480px;
+    margin: 0;
+    border-radius: 0 0 24px 24px;
+  }
+  .heroImage { object-position: center; }
+  .overlay { background: linear-gradient(180deg, rgb(0 0 0 / 30%), rgb(0 0 0 / 5%) 60%, rgb(0 0 0 / 40%)); }
+  .breadcrumb {
+    position: absolute;
+    z-index: 2;
+    top: 72px;
+    left: 24px;
+    display: flex;
+    gap: 8px;
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+  .breadcrumb a { color: inherit; text-decoration: none; }
+  .heroTitle { left: 24px; bottom: 28px; }
+  .heroTitle > img { display: none; }
+  .heroTitle h1 { font-size: 56px; font-weight: 400; line-height: 1.15; letter-spacing: 0; }
+
+  .history > h2 {
+    width: auto;
+    margin: 0 24px;
+    padding: 48px 0 44px;
+    font-size: 32px;
+    line-height: 1.15;
+  }
+  .stories { width: auto; margin: 0 24px; }
+  .stories > div { padding-bottom: 12px; }
+  .stories > div:last-child { padding-bottom: 20px; }
+  .story { display: flex; flex-direction: column; align-items: stretch; border-radius: 24px; }
+  .storyPicture { order: -1; flex: none; width: 100%; height: 261px; }
+  .storyPicture img { object-position: center; }
+  .storyText {
+    flex: none;
+    min-height: 222px;
+    padding: 40px 24px;
+    background: #004727;
+  }
+  .storyText h3 { margin: 0 0 20px; font-size: 28px; line-height: 1.15; }
+  .storyText p { font-size: 20px; line-height: 30px; }
+  .story1 .storyText, .story3 .storyText { order: 0; }
+  .story1 .storyPicture { height: 231px; }
+  .story1 .storyText { min-height: 342px; background: #007a3d; }
+  .story2 .storyText { background: linear-gradient(rgb(0 0 0 / 45%), rgb(0 0 0 / 45%)), #007a3d; }
+  .story3 .storyText { min-height: 230px; background: linear-gradient(rgb(0 0 0 / 70%), rgb(0 0 0 / 70%)), #007a3d; }
+  .desktopCopy { display: none; }
+  .mobileMilestones { display: grid; }
+  .mobileMilestones span { display: block; }
+  .mobileMilestones b { display: inline-block; width: 58px; font-weight: 300; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero { height: 650px; margin: 8px; border-radius: 32px; }
+  .heroTitle { left: 32px; bottom: 32px; }
+  .heroTitle h1 { font-size: 76px; }
+  .heroTitle > img { display: none; }
+  .history > h2, .stories { width: calc(100% - 80px); }
+  .history > h2 { padding: 64px 0; font-size: 52px; }
+  .stories > div { padding-bottom: 40px; }
+  .story { border-radius: 28px; }
+  .storyPicture { flex-basis: 48%; height: 430px; }
+  .storyText { flex-basis: 52%; min-height: 520px; padding: 64px 40px; }
+  .storyText h3 { margin-bottom: 48px; font-size: 36px; }
+  .storyText p { font-size: 18px; line-height: 28px; }
+  .story1 .storyText { min-height: 480px; }
+  .story1 .storyPicture { height: 400px; }
+  .story3 .storyText { min-height: 540px; }
+}
