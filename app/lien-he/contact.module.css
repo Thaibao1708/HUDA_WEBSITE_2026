@@ -27,6 +27,7 @@
 .field :is(input, textarea)::placeholder { color: var(--neutral-3); opacity: 1; }
 .field select { appearance: none; padding-right: 25px; background: no-repeat right center url('/images/contact/select.svg'); }
 .field textarea { min-height: 106px; resize: vertical; }
+.topicOptions { color: var(--neutral-3); font-size: 13px; }
 .consent label { display: flex; align-items: center; gap: 12px; color: var(--neutral-3); font-size: 13px; }
 .consent input { flex: 0 0 24px; width: 24px; height: 24px; margin: 0; accent-color: var(--primary); }
 .form [aria-invalid='true'] { border-color: #a12128; }
@@ -49,7 +50,7 @@
 .dialog .pill:hover { background: var(--surface); }
 .dialog :is(a, button):focus-visible { outline-color: var(--white); }
 
-@media (max-width: 1023px) {
+@media (width < 1024px) {
   .container { width: calc(100% - 2 * var(--grid-margin)); }
   .breadcrumb { min-height: 0; padding-top: 48px; }
   .hero { min-height: 0; padding: 28px 0 48px; }
@@ -72,7 +73,7 @@
   .dialog :is(a, button):focus-visible { outline-color: var(--primary); }
 }
 
-@media (max-width: 767px) {
+@media (width < 768px) {
   .breadcrumb { padding-top: 6px; }
   .hero { padding: 16px 0 24px; }
   .hero h1 { font-size: clamp(36px, 14.36vw, 56px); line-height: 1.15; }
@@ -88,6 +89,7 @@
   .field :is(input, textarea) { min-height: 37px; padding: 0 0 6px; border: 0; border-bottom: 1px solid var(--neutral-3); border-radius: 0; font-size: 20px; }
   .field textarea { min-height: 106px; }
   .field select { min-height: 50px; border-radius: var(--radius-pill); }
+  .topicOptions { display: none; }
   .dialog { min-height: min(346px, calc(100dvh - 32px)); padding: 32px 24px; border-radius: var(--radius-3); }
   .dialog .check { width: 64px; height: 64px; margin-bottom: 16px; }
   .dialog h2 { max-width: 240px; margin-inline: auto; font-size: 28px; line-height: 1.15; }

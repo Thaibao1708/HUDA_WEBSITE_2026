@@ -39,13 +39,15 @@ test("contact demo validates every field and never transmits submissions", async
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await consent.press("Space");
   const before = await page.evaluate(() => [JSON.stringify(localStorage), JSON.stringify(sessionStorage), document.cookie]);
+  const linkTargets = new Set(await page.locator('a[href^="/"]').evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href)));
   const sent: string[] = [];
   page.on("request", (request) => {
     // Ignore only same-origin framework link prefetches, never navigation or submission payloads.
     const url = new URL(request.url());
     if (url.origin === new URL(page.url()).origin && !request.postData() && !request.isNavigationRequest()) {
-      if (request.method() === "HEAD" && !url.search) return;
-      if (request.method() === "GET" && /\/__next\.[\w.-]+\.txt$/.test(url.pathname) && [...url.searchParams.keys()].join() === "_rsc") return;
+      if (request.method() === "HEAD" && linkTargets.has(url.href)) return;
+      if (request.method() === "GET" && request.headers()["next-router-prefetch"] === "1" &&
+          /\/__next\.[\w.-]+\.txt$/.test(url.pathname) && [...url.searchParams.keys()].join() === "_rsc") return;
     }
     sent.push(`${request.method()} ${request.url()}`);
   });
@@ -79,6 +81,9 @@ for (const [width, height, popupWidth] of [[1920, 1080, 760], [768, 1024, 640], 
     await main.getByRole("heading", { level: 1 }).evaluate((node) => node.blur());
     const details = main.getByRole("region", { name: "Thông tin liên hệ" });
     const form = main.getByRole("form", { name: "Gửi yêu cầu cho HUDA" });
+    const topicOptions = form.getByText("Góp ý / Hợp tác / Điểm bán / Khác", { exact: true });
+    if (width === 390) await expect(topicOptions).toBeHidden();
+    else await expect(topicOptions).toBeVisible();
     const detailsBox = (await details.boundingBox())!;
     const formBox = (await form.boundingBox())!;
     const nameBox = (await form.getByRole("textbox", { name: "Họ và tên *" }).boundingBox())!;

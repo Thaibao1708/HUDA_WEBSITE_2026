@@ -25,18 +25,17 @@ export function ContactForm() {
     event.preventDefault();
     const form = event.currentTarget;
     const next: Record<string, string> = {};
-    const first = (id: string) => form.querySelector<HTMLInputElement | HTMLTextAreaElement>(`#contact-${id}`)!;
-    const phone = first("phone").value.trim();
-    if (!first("name").value.trim()) next.name = "Vui lòng nhập họ và tên";
+    const getControl = (id: string) => form.querySelector<HTMLInputElement | HTMLTextAreaElement>(`#contact-${id}`)!;
+    const phone = getControl("phone").value.trim();
+    if (!getControl("name").value.trim()) next.name = "Vui lòng nhập họ và tên";
     if (!phone) next.phone = "Vui lòng nhập số điện thoại";
     else if (!/^\+?\d{8,15}$/.test(phone.replace(/[\s().-]/g, ""))) next.phone = "Số điện thoại chưa đúng định dạng";
-    if (!first("email").validity.valid) next.email = "Email chưa đúng định dạng";
-    if (!first("message").value.trim()) next.message = "Vui lòng nhập nội dung";
-    if (first("consent").validity.valueMissing) next.consent = "Bạn cần đồng ý để hoàn tất demo";
-    const invalid = Object.keys(next)[0];
-    if (invalid) {
+    if (!getControl("email").validity.valid) next.email = "Email chưa đúng định dạng";
+    if (!getControl("message").value.trim()) next.message = "Vui lòng nhập nội dung";
+    if (getControl("consent").validity.valueMissing) next.consent = "Bạn cần đồng ý để hoàn tất demo";
+    if (Object.keys(next).length) {
       flushSync(() => setErrors(next));
-      first(invalid).focus();
+      form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
       return;
     }
     setErrors({});
@@ -62,10 +61,10 @@ export function ContactForm() {
         const control = { id: `contact-${id}`, ...errorProps(id) };
         return <div key={id} className={id === "name" || id === "phone" ? `${styles.field} ${styles.half}` : styles.field}>
           <label htmlFor={control.id}>{label}</label>
-          {id === "topic" ? <select {...control} defaultValue="">
+          {id === "topic" ? <><select {...control} defaultValue="" aria-describedby="contact-topic-options">
             <option value="">Chọn chủ đề</option>
             {["Góp ý", "Hợp tác", "Điểm bán", "Khác"].map((topic) => <option key={topic}>{topic}</option>)}
-          </select> : id === "message" ? <textarea {...control} placeholder={field.placeholder} required /> :
+          </select><span className={styles.topicOptions} id="contact-topic-options">Góp ý / Hợp tác / Điểm bán / Khác</span></> : id === "message" ? <textarea {...control} placeholder={field.placeholder} required /> :
             <input {...control} type={"type" in field ? field.type : "text"} autoComplete={field.autoComplete} placeholder={field.placeholder} required={"required" in field} />}
           {errorText(id)}
         </div>;
