@@ -16,6 +16,7 @@ const stories = [
   },
   {
     title: "Giá trị",
+    id: "gia-tri",
     image: "/images/about-values.webp",
     mobileImage: "/images/about-values-mobile.webp",
     alt: "HUDA đồng hành và sẻ chia cùng cộng đồng miền Trung",
@@ -24,6 +25,7 @@ const stories = [
   },
   {
     title: "Định vị",
+    id: "dinh-vi",
     image: "/images/about-positioning.webp",
     mobileImage: "/images/about-positioning-mobile.webp",
     alt: "Dây chuyền sản xuất bia HUDA tại nhà máy Phú Bài, Huế",
@@ -52,7 +54,7 @@ export default function AboutPage() {
       </section>
 
       <section className={styles.history} aria-labelledby="history-title">
-        <h2 id="history-title">Lịch sử hình thành</h2>
+        <h2 id="history-title" tabIndex={-1}>Lịch sử hình thành</h2>
         <div className={styles.stories}>
           {stories.map((story, index) => (
             <Reveal key={story.title}>
@@ -62,7 +64,7 @@ export default function AboutPage() {
                   <Image src={story.image} alt={story.alt} fill sizes="(max-width: 767px) 342px, 700px" />
                 </picture>
                 <div className={styles.storyText}>
-                  <h3>{story.title}</h3>
+                  <h3 id={"id" in story ? story.id : undefined} tabIndex={"id" in story ? -1 : undefined}>{story.title}</h3>
                   {story.milestones ? (
                     <p className={styles.mobileMilestones}>
                       <span><b>1990</b> HUDA ra đời tại Huế.</span>
