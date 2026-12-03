@@ -11,6 +11,7 @@ const navigation = [
   ["Tin tức & hoạt động", "/tin-tuc"],
 ] as const;
 
+export function SiteHeader({ variant = "overlay" }: { variant?: "overlay" | "light" | "catalog" }) {
 export function SiteHeader({ onLight = false, activeSection }: { onLight?: boolean; activeSection?: string }) {
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -58,6 +59,7 @@ export function SiteHeader({ onLight = false, activeSection }: { onLight?: boole
   };
 
   return (
+    <header role="banner" className={`${styles.header} ${styles[variant] ?? ""}`}>
     <header role="banner" className={onLight ? `${styles.header} ${styles.onLight}` : styles.header}>
       <Link href="/ve-huda" className={styles.logoLink} aria-label="HUDA — trang Về HUDA">
         <Image src="/images/huda-logo.webp" alt="HUDA" width={120} height={80} priority />

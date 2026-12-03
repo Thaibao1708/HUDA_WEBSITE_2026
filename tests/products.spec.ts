@@ -1,0 +1,101 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+const products = [
+  { name: "HUDA ORIGINAL", slug: "huda-original", alcohol: "4,7% vol", volume: "330 ml (chai)", description: /Bia lager nấu tại Huế/ },
+  { name: "HUDA Gold", slug: "huda-gold", alcohol: "4,7% vol", volume: "330 ml", description: /Dòng bia pilsner nấu và đóng chai tại Huế/ },
+  { name: "HUDA Ice Twist", slug: "huda-ice-twist", alcohol: "4,2% vol", volume: "330 ml / 250 ml", description: /Mang đến trải nghiệm bia Lager/ },
+];
+
+test("khách xem danh sách và mở từng chi tiết sản phẩm tĩnh", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const product of products) {
+    expect((await page.goto("/san-pham/"))?.status()).toBe(200);
+    const dialog = page.getByRole("dialog", { name: /xác nhận độ tuổi/i });
+    if (product === products[0]) {
+      await expect(dialog).toBeVisible();
+      await expect(page.getByRole("heading", { name: "Sản phẩm", exact: true })).toHaveCount(0);
+      await dialog.getByRole("button", { name: "Tôi đủ 18 tuổi", exact: true }).click();
+      await expect(page.getByRole("heading", { name: "Sản phẩm", exact: true })).toBeFocused();
+      expect((await new AxeBuilder({ page }).include("main").analyze()).violations).toEqual([]);
+    }
+    const card = page.getByRole("article", { name: product.name });
+    await expect(card.getByText(product.description)).toBeVisible();
+    const image = card.getByRole("img", { name: `Chai bia ${product.name}` });
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
+    const link = card.getByRole("link", { name: /Xem chi tiết/ });
+    await link.focus();
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Tab");
+    await expect(link).toBeFocused();
+    await expect(link).toHaveCSS("outline-style", "solid");
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(`/san-pham/${product.slug}/`);
+    const heading = page.getByRole("heading", { level: 1, name: product.name });
+    await expect(heading).toBeVisible();
+    expect((await page.reload())?.status()).toBe(200);
+    await expect(heading).toBeVisible();
+    const detail = page.getByRole("main");
+    await expect(detail.getByRole("heading", { name: "Mô tả" })).toBeVisible();
+    const specs = detail.getByText("Thông số", { exact: true });
+    await specs.focus();
+    await page.keyboard.press("Space");
+    await expect(detail.locator("dd").getByText(product.alcohol, { exact: true })).toBeHidden();
+    await page.keyboard.press("Enter");
+    await expect(detail.locator("dd").getByText(product.alcohol, { exact: true })).toBeVisible();
+    await expect(detail.locator("dd").getByText(product.volume, { exact: true })).toBeVisible();
+    await expect(detail.getByRole("link", { name: "Tìm điểm bán" })).toHaveAttribute("href", /\/tim-diem-ban\/?$/);
+    const related = detail.getByRole("region", { name: /Sản phẩm khác|Khám phá thêm/ });
+    for (const other of products.filter((item) => item !== product)) {
+      await expect(related.getByRole("link", { name: new RegExp(other.name, "i") })).toHaveAttribute("href", new RegExp(`/san-pham/${other.slug}/?$`));
+    }
+  }
+});
+
+test("slug không tồn tại trả về trang 404 tĩnh", async ({ page }) => {
+  expect((await page.goto("/san-pham/khong-ton-tai/"))?.status()).toBe(404);
+  await page.getByRole("button", { name: "Tôi đủ 18 tuổi", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Không tìm thấy trang" })).toBeVisible();
+  await page.getByRole("link", { name: "Xem danh sách sản phẩm" }).click();
+  await expect(page).toHaveURL("/san-pham/");
+});
+
+for (const width of [1920, 768, 390]) {
+  test(`danh mục và chi tiết không tràn ngang ở ${width}px`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/san-pham/");
+    await page.getByRole("button", { name: "Tôi đủ 18 tuổi", exact: true }).click();
+
+    for (const slug of ["", ...products.map((product) => product.slug)]) {
+      if (slug) expect((await page.goto(`/san-pham/${slug}/`))?.status()).toBe(200);
+      const main = page.getByRole("main");
+      await expect(main.getByRole("heading", { level: 1 })).toBeVisible();
+      for (const image of await main.getByRole("img", { name: /^Chai bia/ }).all()) {
+        await image.scrollIntoViewIfNeeded();
+        await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
+      }
+      if (!slug && width < 1024) {
+        for (const card of await main.getByRole("article").all()) {
+          const image = await card.getByRole("img").boundingBox();
+          const copy = await card.locator("p").boundingBox();
+          expect(image!.y + image!.height).toBeLessThanOrEqual(copy!.y);
+        }
+      }
+      const overflow = await page.evaluate(() => {
+        const { clientWidth, scrollWidth } = document.documentElement;
+        return { excess: scrollWidth - clientWidth, elements: [...document.querySelectorAll("main, main *, footer, footer *")]
+          .filter((element) => {
+            const rect = element.getBoundingClientRect();
+            return rect.width && (rect.left < -1 || rect.right > clientWidth + 1);
+          }).map((element) => element.className).slice(0, 10) };
+      });
+      expect(overflow.excess, JSON.stringify(overflow.elements)).toBe(0);
+      if (process.env.CATALOG_SCREENSHOTS) {
+        await main.getByRole("heading", { level: 1 }).blur();
+        await page.screenshot({ fullPage: true, path: testInfo.outputPath(`${slug || "san-pham"}-${width}.png`) });
+      }
+    }
+  });
+}

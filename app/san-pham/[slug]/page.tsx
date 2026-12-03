@@ -1,0 +1,62 @@
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { ProductBreadcrumb, ProductChips, ProductImage, ProductLink } from "../product-ui";
+import { products } from "../products";
+import styles from "../products.module.css";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return products.map(({ slug }) => ({ slug }));
+}
+
+export default async function ProductDetail({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const product = products.find((item) => item.slug === slug);
+  if (!product) notFound();
+
+  const specs = [
+    ["Dung tích", product.volume],
+    ["Nồng độ cồn", product.alcohol],
+    ["Thành phần", "Nước, đại mạch, ngũ cốc, hoa bia"],
+    ["Quy cách", product.packaging.replace(" · ", " - ")],
+  ];
+  const related = products.filter((item) => item !== product);
+
+  return <div className={styles.page}>
+    <SiteHeader variant="light" />
+    <main className={styles.container}>
+      <div className={styles.detailBreadcrumb}><ProductBreadcrumb name={product.name} /></div>
+      <div className={styles.detail}>
+        <ProductImage product={product} detail />
+        <div className={styles.detailCopy}>
+          <h1 tabIndex={-1}>{product.name}</h1>
+          <ProductChips product={product} />
+          <ProductLink href="/tim-diem-ban/" label="Tìm điểm bán" />
+          <section className={styles.description}>
+            <h2>Mô tả</h2>
+            <p><span className={styles.wideCopy}>{product.detail}</span><span className={styles.compactCopy}>{product.compactDetail}</span></p>
+          </section>
+          <details className={styles.specs} open>
+            <summary>Thông số</summary>
+            <dl>{specs.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+          </details>
+        </div>
+      </div>
+      <section className={styles.related} aria-labelledby="related-title">
+        <h2 id="related-title">{slug === "huda-original" && <span className={styles.wideCopy}>Khám phá thêm</span>}<span className={slug === "huda-original" ? styles.compactCopy : undefined}>Sản phẩm khác</span></h2>
+        <div className={styles.relatedGrid}>{related.map((item) => <article className={styles.relatedCard} key={item.slug}>
+          <div className={styles.relatedImage}>
+            <Image src={`/images/catalog/${item.slug}-mobile.webp`} width={240} height={760} alt={`Chai bia ${item.name}`} />
+          </div>
+          <h3>{item.name}</h3>
+          <div className={styles.relatedInfo}><ProductChips product={item} /><ProductLink href={`/san-pham/${item.slug}/`} label="Xem chi tiết" name={item.name} variant="text" /></div>
+        </article>)}</div>
+        <ProductLink href="/san-pham/" label="Xem tất cả sản phẩm" variant="outline" />
+      </section>
+    </main>
+    <SiteFooter />
+  </div>;
+}
