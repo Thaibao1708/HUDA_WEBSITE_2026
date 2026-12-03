@@ -8,7 +8,7 @@
 .filters button { min-height: 36px; padding: 0 14px; border: 1px solid #a5a5a5; border-radius: var(--radius-pill); background: transparent; color: var(--neutral-3); font-size: 13px; cursor: pointer; }
 .filters button[aria-pressed="true"], .filters button:hover { background: var(--primary); border-color: var(--primary); color: var(--white); }
 .sort { min-height: 36px; padding: 0 14px; border: 1px solid #a5a5a5; border-radius: var(--radius-pill); background: transparent; color: var(--neutral-3); font-size: 13px; opacity: 1; }
-.shell main :is(a, button):focus-visible { outline-color: var(--primary); }
+.shell main :is(a, button, select):focus-visible { outline-color: var(--primary); }
 .shell .list a:focus-visible { outline-color: var(--white); }
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .featured { display: grid; gap: 36px; justify-items: start; padding-bottom: 32px; }
@@ -109,6 +109,7 @@
   .grid li:nth-child(3) .card { rotate: -4deg; }
   .grid li:nth-child(6) .card { rotate: 4deg; }
   .card img, .card::after { position: absolute; z-index: -1; inset: 0; height: 100%; border-radius: inherit; }
+  .card img.cropLeft { object-position: 35% center; }
   .card::after { content: ""; background: linear-gradient(transparent 35%, rgb(5 20 13 / 92%)); }
   .card h2 { padding: 0; font-size: clamp(16px, 1.25vw, 24px); font-weight: 300; }
   .cta { gap: 44px; padding-block: 140px 34px; }

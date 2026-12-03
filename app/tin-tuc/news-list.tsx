@@ -10,9 +10,11 @@ const filters = ["Tất cả", "Sự kiện", "Cộng đồng", "Tin mới"] as 
 
 export function NewsList() {
   const [filter, setFilter] = useState<(typeof filters)[number]>("Tất cả");
+  const [latest, setLatest] = useState(false);
   const matches = news.filter((item) => filter === "Tất cả" || item.category === filter);
   const [lead] = news;
-  const featured = lead && matches.includes(lead) ? lead : undefined;
+  if (latest) matches.sort((a, b) => b.date.localeCompare(a.date));
+  const featured = latest ? matches[0] : matches.includes(lead) ? lead : undefined;
   const cards = matches.filter((item) => item !== featured);
 
   return <>
@@ -21,8 +23,10 @@ export function NewsList() {
       <h1 tabIndex={-1}>Hoạt động <span>mới nhất</span></h1>
       <div role="group" aria-label="Lọc tin tức" className={styles.filters}>
         {filters.map((name) => <button key={name} type="button" aria-pressed={filter === name} onClick={() => setFilter(name)}>{name}</button>)}
-        {/* ponytail: Figma gives every article the same date; enable sorting when publication dates differ. */}
-        <select className={styles.sort} aria-label="Sắp xếp tin" disabled><option>Mới nhất</option></select>
+        <select className={styles.sort} aria-label="Sắp xếp tin" value={latest ? "latest" : "featured"} onChange={(event) => setLatest(event.currentTarget.value === "latest")}>
+          <option value="featured">Nổi bật</option>
+          <option value="latest">Mới nhất</option>
+        </select>
       </div>
     </div>
     <p role="status" className={styles.srOnly}>{matches.length ? `${matches.length} bài viết` : "Chưa có bài viết nào"}</p>
@@ -55,7 +59,7 @@ export function NewsList() {
 
 function ListingCard({ article }: { article: NewsArticle }) {
   return <Link className={styles.card} href={newsHref(article.slug)}>
-    <Image src={newsImage(article.image)} alt="" width={700} height={480} />
+    <Image className={article.image === "beach-water" || article.image === "football" ? styles.cropLeft : undefined} src={newsImage(article.image)} alt="" width={700} height={480} />
     <p className={styles.tabletMeta}>{article.category} · <time dateTime={article.date}>{displayDate(article.date)}</time></p>
     <h2>{article.cardTitle}</h2>
     <span className={styles.tabletMeta}>Đọc tiếp →</span>

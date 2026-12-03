@@ -12,7 +12,6 @@ test("news filters respond to keyboard and recover from an empty result", async 
   await filters.getByRole("button", { name: "Sự kiện" }).click();
   await expect(featured).toBeVisible();
   await expect(page.getByRole("link", { name: /Hành trình ý nghĩa HUDA trao quà Tết miền Trung/ })).toHaveCount(0);
-  await expect(filters.getByLabel("Sắp xếp tin")).toBeDisabled();
 
   const community = filters.getByRole("button", { name: "Cộng đồng" });
   await community.focus();
@@ -31,6 +30,27 @@ test("news filters respond to keyboard and recover from an empty result", async 
   await expect(page.getByRole("link", { name: "Về trang chủ", exact: true })).toHaveAttribute("href", "/");
   await filters.getByRole("button", { name: "Tất cả" }).click();
   await expect(featured).toBeVisible();
+});
+
+test("Mới nhất shows the latest matching article first and sorts the remaining cards", async ({ page }) => {
+  await page.goto("/tin-tuc/");
+  await page.getByRole("button", { name: "Tôi đủ 18 tuổi" }).click();
+  const sort = page.getByRole("combobox", { name: "Sắp xếp tin" });
+  await sort.focus();
+  await page.keyboard.press("End");
+  await expect(sort).toHaveValue("latest");
+  await expect(page.getByRole("region", { name: /Festival Huế 2024/ }).getByRole("link")).toHaveAttribute("href", "/tin-tuc/huda-festival-hue-2024/");
+  await expect(page.getByRole("region", { name: "Danh sách tin" }).getByRole("heading")).toHaveText([
+    "Đại nhạc hội biển sôi động HUDA Beach Water Fest 2026",
+    "HUDA – Huế Wonderverse Music Fest 2026",
+    "Khuấy động mùa hè cùng Lễ hội bóng đá biển Huda",
+    "Hành trình ý nghĩa HUDA trao quà Tết miền Trung",
+    "Đại tiệc mùa hè bùng nổ HUDA Sun Carnival 2025",
+    "Dòng bia HUDA Ice Blast chính thức ra mắt tại Huế 2018",
+  ]);
+  await page.getByRole("button", { name: "Cộng đồng" }).click();
+  await expect(page.getByRole("region", { name: /quà Tết miền Trung/ })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Danh sách tin" })).toHaveCount(0);
 });
 
 test("featured story, related story and direct article refresh use static routes", async ({ page }) => {
