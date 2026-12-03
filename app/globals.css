@@ -1,0 +1,100 @@
+@font-face {
+  font-family: "Noto Sans";
+  src: url("/fonts/noto-sans-300.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  src: url("/fonts/noto-sans-400.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  src: url("/fonts/noto-sans-500.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  src: url("/fonts/noto-sans-600.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --primary: #007a3d;
+  --secondary: #5ae09d;
+  --surface: #f5f3ed;
+  --black: #000;
+  --neutral-2: #333;
+  --neutral-3: #555;
+  --neutral-4: #d7d7d7;
+  --white: #fff;
+  --red: #d8262d;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-30: 120px;
+  --radius-1: 8px;
+  --radius-2: 16px;
+  --radius-3: 24px;
+  --radius-card: 28px;
+  --radius-large: 32px;
+  --radius-hero: 48px;
+  --radius-pill: 999px;
+  --elevation-1: 0 4px 12px rgb(0 0 0 / 8%);
+  --elevation-2: 0 8px 24px rgb(0 0 0 / 12%);
+  --elevation-3: 0 16px 40px rgb(0 0 0 / 18%);
+  --type-body: 16px;
+  --type-body-large: 20px;
+  --type-heading-card: 48px;
+  --type-heading-section: 88px;
+  --type-heading-hero: 190px;
+  --grid-margin: 240px;
+  --grid-gutter: 32px;
+  --grid-columns: 12;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--surface); scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--black);
+  background: var(--surface);
+  font-family: "Noto Sans", sans-serif;
+  font-size: var(--type-body);
+  font-weight: 400;
+  line-height: 1.5;
+}
+button, input, textarea, select { font: inherit; }
+a, button { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--secondary); outline-offset: 4px; }
+img { max-width: 100%; }
+
+@media (max-width: 1023px) {
+  :root { --grid-margin: 24px; --grid-gutter: 16px; --grid-columns: 4; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root { --grid-margin: 40px; --grid-gutter: 24px; --grid-columns: 8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
