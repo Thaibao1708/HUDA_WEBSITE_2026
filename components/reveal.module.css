@@ -1,6 +1,9 @@
-.reveal { opacity: 0; transform: translateY(24px); }
-.visible { opacity: 1; transform: translateY(0); transition: opacity 600ms ease, transform 600ms ease; }
+.visible { animation: reveal 600ms ease; }
+
+@keyframes reveal {
+  from { transform: translateY(24px); }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal, .visible { opacity: 1; transform: none; transition: none; }
+  .visible { animation: none; }
 }
