@@ -67,10 +67,10 @@
 
   .main { display: block; min-height: 0; }
   .brand img { width: 96px; height: 64px; }
-  .brand p { margin: 28px 0; font-size: 13px; line-height: 18px; opacity: .8; }
+  .brand p { margin: 28px 0; font-size: 13px; line-height: 18px; }
 
   .columns { display: grid; grid-template-columns: 1fr; gap: 24px; padding: 0; }
-  .columns h2 { margin-bottom: 12px; color: rgba(255,255,255,.7); }
+  .columns h2 { margin-bottom: 12px; }
   .columns section > div { gap: 12px; }
 
   .legal {

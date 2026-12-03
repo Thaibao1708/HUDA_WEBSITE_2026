@@ -11,7 +11,7 @@ const navigation = [
   ["Tin tức & hoạt động", "/tin-tuc"],
 ] as const;
 
-export function SiteHeader() {
+export function SiteHeader({ onLight = false, activeSection }: { onLight?: boolean; activeSection?: string }) {
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -58,14 +58,14 @@ export function SiteHeader() {
   };
 
   return (
-    <header role="banner" className={styles.header}>
+    <header role="banner" className={onLight ? `${styles.header} ${styles.onLight}` : styles.header}>
       <Link href="/ve-huda" className={styles.logoLink} aria-label="HUDA — trang Về HUDA">
         <Image src="/images/huda-logo.webp" alt="HUDA" width={120} height={80} priority />
       </Link>
 
       <nav className={styles.desktopNav} aria-label="Điều hướng chính">
         {navigation.map(([label, href]) => (
-          <Link key={href} href={href}>{label}</Link>
+          <Link key={href} href={href} aria-current={activeSection === href ? "true" : undefined}>{label}</Link>
         ))}
       </nav>
 
@@ -96,7 +96,7 @@ export function SiteHeader() {
           </div>
           <nav aria-label="Điều hướng mobile">
             {navigation.map(([label, href]) => (
-              <Link key={href} href={href} onClick={closeMenu}>{label}</Link>
+              <Link key={href} href={href} onClick={closeMenu} aria-current={activeSection === href ? "true" : undefined}>{label}</Link>
             ))}
             <Link href="/lien-he" onClick={closeMenu}>Liên hệ</Link>
             <Link href="/tim-diem-ban" onClick={closeMenu}>Tìm điểm bán</Link>
