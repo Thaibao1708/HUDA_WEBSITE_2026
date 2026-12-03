@@ -47,7 +47,14 @@ export function AgeGate({ children }: { children: ReactNode }) {
       continueButton.current?.focus();
       const timer = window.setTimeout(() => setState("allowed"), 1500);
       return () => window.clearTimeout(timer);
-    } else if (confirmed.current) headingContainer.current?.querySelector("h1")?.focus();
+    } else {
+      // Fragment targets are not in the initial HTML while the gate blocks entry.
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (target && headingContainer.current?.contains(target)) {
+        target.focus({ preventScroll: true });
+        target.scrollIntoView();
+      } else if (confirmed.current) headingContainer.current?.querySelector("h1")?.focus();
+    }
   }, [state]);
 
 

@@ -46,6 +46,8 @@
 .search {
   display: grid;
   place-items: center;
+  padding: 0;
+  background: transparent;
   width: 46px;
   height: 46px;
   border: 1px solid var(--neutral-4);
@@ -90,12 +92,6 @@
 
 .menuButton,
 .mobileMenu { display: none; }
-
-.light { position: relative; align-items: center; height: 96px; color: var(--black); }
-.light .store { color: var(--white) !important; background: var(--primary); }
-.light .store span { color: var(--primary); background: var(--white); }
-.light .contact, .light .search { border-color: #a5a5a5; }
-.light .search img { filter: brightness(0); }
 
 @media (max-width: 1023px) {
   .header {
@@ -186,12 +182,14 @@
 
 @media (768px <= width < 1024px) {
   .catalog { position: relative; color: var(--black); }
-  .light, .catalog { padding-inline: 32px; }
-  .light .store, .catalog .store { display: flex; }
+  .catalog { padding-inline: 32px; }
+  .catalog .store { display: flex; }
   .catalog .store { color: var(--white) !important; background: var(--primary); }
   .catalog .store span { color: var(--primary); background: var(--white); }
   .catalog .search { border-color: #a5a5a5; }
   .catalog .search img { filter: brightness(0); }
+}
+
 .onLight {
   position: relative;
   height: 96px;
@@ -211,4 +209,68 @@
 
 @media (width < 1024px) {
   .onLight { height: 72px; padding-inline: var(--grid-margin); }
+}
+@media (768px <= width < 1024px) {
+  .onLight .store { display: flex; }
+}
+
+.searchDialog {
+  position: fixed;
+  inset: 0 0 auto;
+  width: 100%;
+  max-width: none;
+  max-height: 100%;
+  margin: 0;
+  padding: 24px clamp(24px, 4vw, 78px) 48px;
+  border: 0;
+  color: var(--white);
+  background: #09140dea;
+}
+
+.searchDialog::backdrop { background: #09140dc9; }
+body:has(.searchDialog[open]) { overflow: hidden; }
+.searchDialog .menuTop { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+.searchDialog .menuTop button { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--white); color: var(--black); font-size: 32px; line-height: 1; }
+.searchDialog :is(a, button, input):focus-visible { outline-color: var(--secondary); }
+.overlayForm { display: flex; border-bottom: 1px solid #fff9; }
+.overlayForm input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font-size: clamp(16px, 3vw, 44px);
+}
+.overlayForm input::placeholder { color: inherit; opacity: 1; }
+.overlayForm button { padding: 10px; border: 0; background: transparent; }
+.shortcuts { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 24px; }
+.shortcuts a { padding: 7px 16px; border: 1px solid currentColor; border-radius: var(--radius-pill); }
+.popular a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #fff6;
+  font-size: clamp(20px, 2.5vw, 40px);
+}
+.searchDialog :is(.tabletLabel, .compactShortcut, .searchTagline) { display: none; }
+@media (width < 768px), (width >= 1024px) {
+  .searchDialog { background: linear-gradient(#08150ed9, #08150ec4), url("/images/search/hero.webp") center / cover; }
+}
+@media (width >= 1024px) {
+  .searchDialog { inset: 10px 10px auto; width: calc(100% - 20px); min-height: min(94dvh, 1010px); max-height: calc(100% - 20px); border-radius: var(--radius-large); }
+}
+@media (768px <= width < 1024px) {
+  .searchDialog { padding-inline: 40px; }
+  .searchDialog :is(.tabletLabel, .compactShortcut) { display: revert; }
+  .searchDialog p { margin-top: 28px; font-size: 12px; text-transform: uppercase; }
+  .searchDialog .popular .tabletLabel { display: flex; }
+  .searchDialog .shortcuts { margin-top: 12px; }
+}
+@media (width < 768px) {
+  .searchDialog { min-height: 100%; padding-inline: 24px; }
+  .searchDialog :is(.compactShortcut, .searchTagline) { display: revert; }
+  .searchTagline { margin: 32px 0 24px; font-size: clamp(32px, 10vw, 48px); font-weight: 600; line-height: 1.02; }
+  .overlayForm { border: 1px solid #fff9; border-radius: var(--radius-pill); padding-inline: 16px 4px; }
 }
