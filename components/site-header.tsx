@@ -50,7 +50,7 @@ export function SiteHeader({ onLight = false, activeSection, variant }: { onLigh
 
   return (
     <header role="banner" className={`${styles.header} ${onLight || variant === "light" ? styles.onLight : variant === "catalog" ? styles.catalog : ""}`}>
-      <Link href="/ve-huda" className={styles.logoLink} aria-label="HUDA — trang Về HUDA">
+      <Link href="/" className={styles.logoLink} aria-label="HUDA — trang chủ">
         <Image src="/images/huda-logo.webp" alt="HUDA" width={120} height={80} priority />
       </Link>
 
