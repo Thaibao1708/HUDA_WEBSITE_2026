@@ -10,11 +10,12 @@ test("khách truy cập xem app shell và đầy đủ nội dung Về HUDA từ
 
   expect(response?.ok()).toBe(true);
   await expect(page).toHaveURL(/\/ve-huda\/$/);
-  await expect(page.getByRole("link", { name: "HUDA — trang Về HUDA" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 1, name: "Về HUDA" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "Lịch sử hình thành" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 3 })).toHaveText(["Dấu mốc", "Giá trị", "Định vị"]);
   await expect(page.getByRole("contentinfo")).toContainText("Nội dung dành cho người từ đủ 18 tuổi trở lên");
+  await page.getByRole("banner").getByRole("link", { name: "HUDA — trang chủ" }).click();
+  await expect(page).toHaveURL("/");
 });
 
 test("menu mobile hỗ trợ bàn phím, Escape và khôi phục focus", async ({ page }) => {
