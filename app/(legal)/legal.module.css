@@ -1,0 +1,106 @@
+.main {
+  color: var(--neutral-2);
+  background: var(--white);
+}
+
+.container {
+  width: min(1120px, calc(100% - 2 * var(--grid-margin)));
+  margin-inline: auto;
+}
+
+.hero {
+  padding-block: var(--space-6) clamp(48px, 7vw, 96px);
+  background: var(--surface);
+  border-block-end: 1px solid var(--neutral-4);
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-end: clamp(32px, 5vw, 72px);
+  font-size: 14px;
+}
+
+.main a { color: var(--primary); text-underline-offset: .2em; }
+.main a:focus-visible, .main h2:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+
+.eyebrow {
+  margin: 0;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-width: 18ch;
+  margin: var(--space-3) 0 var(--space-4);
+  color: var(--primary);
+  font-size: clamp(36px, 6.8vw, 88px);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.intro {
+  max-width: 60ch;
+  margin: 0;
+  font-size: clamp(16px, 2.4vw, 20px);
+}
+
+.warning, .draft {
+  margin: var(--space-6) 0 0;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-1);
+}
+
+.warning {
+  background: var(--primary);
+  color: var(--white);
+  border-inline-start: 8px solid var(--secondary);
+  font-size: clamp(18px, 3vw, 26px);
+}
+
+.draft {
+  width: fit-content;
+  color: var(--neutral-3);
+  border: 1px solid var(--neutral-4);
+}
+
+.layout {
+  display: grid;
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+  padding-block: clamp(32px, 5vw, 80px);
+}
+
+.contents {
+  padding: var(--space-6);
+  border: 1px solid var(--neutral-4);
+  border-radius: var(--radius-3);
+  background: var(--surface);
+}
+
+.contents ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding-inline-start: 1.25em;
+}
+
+.contents a { display: inline-block; padding-block: 3px; }
+.sections { max-width: 72ch; }
+.sections section + section { margin-block-start: var(--space-8); padding-block-start: var(--space-6); border-block-start: 1px solid var(--neutral-4); }
+.sections h2 { margin: 0 0 var(--space-3); font-size: clamp(23px, 3vw, 32px); line-height: 1.25; scroll-margin-block-start: var(--space-6); }
+.sections p, .sections ul { margin: 0; }
+.sections ul { padding-inline-start: 1.35em; }
+.sections li + li { margin-block-start: var(--space-2); }
+
+@media (min-width: 1024px) {
+  .container { width: min(1120px, 85%); }
+  .layout { grid-template-columns: minmax(220px, 260px) minmax(0, 1fr); }
+  .contents { position: sticky; top: var(--space-6); }
+}
