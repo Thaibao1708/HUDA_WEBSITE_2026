@@ -117,6 +117,32 @@ test("home exposes Figma sections and accessible video controls", async ({ page 
   await expect(page.getByRole("button", { name: "Bật âm thanh" })).toBeVisible();
 });
 
+test("home news keeps Figma gutters on mobile and puts its action above the desktop cards", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: adult }).click();
+  const news = page.getByRole("region", { name: "Tin tức & hoạt động" });
+  const action = news.getByRole("link", { name: "Xem tất cả tin tức" });
+  const cards = news.getByRole("article");
+  await expect(cards).toHaveCount(3);
+  const panel = (await news.boundingBox())!;
+  const heading = (await news.getByRole("heading", { level: 2 }).boundingBox())!;
+  expect(heading.x - panel.x).toBeCloseTo(32);
+  expect(panel.x + panel.width - heading.x - heading.width).toBeCloseTo(32);
+  for (const card of await cards.all()) {
+    const box = (await card.boundingBox())!;
+    const title = (await card.getByRole("heading").boundingBox())!;
+    expect(box.x - panel.x).toBeCloseTo(24);
+    expect(title.x - box.x).toBeCloseTo(20);
+    expect(box.x + box.width - title.x - title.width).toBeCloseTo(20);
+  }
+  expect((await action.boundingBox())!.y).toBeGreaterThan((await cards.last().boundingBox())!.y);
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  expect((await action.boundingBox())!.y).toBeLessThan((await cards.first().boundingBox())!.y);
+  await cards.first().getByRole("link").click();
+  await expect(page).toHaveURL(/\/tin-tuc\/huda-beach-water-fest-2026\/$/);
+});
+
 test("reduced motion prevents autoplay but allows manual playback", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();
