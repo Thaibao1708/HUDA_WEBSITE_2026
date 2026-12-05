@@ -61,14 +61,14 @@ export function SiteHeader({ onLight = false, activeSection, variant }: { onLigh
       </nav>
 
       <div className={styles.utilities}>
-        <button ref={searchButton} type="button" className={styles.search} aria-label="Tìm kiếm" aria-haspopup="dialog" onClick={() => setOpen("search")}>
+        <button ref={searchButton} type="button" className={`${styles.search} huda-control`} aria-label="Tìm kiếm" aria-haspopup="dialog" onClick={() => setOpen("search")}>
           <Image src="/images/search.svg" alt="" width={22} height={22} />
         </button>
-        <Link href="/lien-he" className={styles.contact}>Liên hệ <span aria-hidden="true">↗</span></Link>
-        {activeSection !== "/tim-diem-ban" && <Link href="/tim-diem-ban" className={styles.store}>Tìm điểm bán <span aria-hidden="true">↗</span></Link>}
+        <Link href="/lien-he" className={`${styles.contact} huda-button huda-button--contact`}>Liên hệ <span className="huda-arrow" aria-hidden="true" /></Link>
+        {activeSection !== "/tim-diem-ban" && <Link href="/tim-diem-ban" className={`${styles.store} huda-button huda-button--store`}>Tìm điểm bán <span className="huda-arrow" aria-hidden="true" /></Link>}
         <button
           ref={menuButton}
-          className={styles.menuButton}
+          className={`${styles.menuButton} huda-control`}
           type="button"
           aria-expanded={open === "menu"}
           aria-controls="mobile-menu"
@@ -83,7 +83,7 @@ export function SiteHeader({ onLight = false, activeSection, variant }: { onLigh
         <dialog ref={dialog} className={styles.mobileMenu} id="mobile-menu" aria-label="Menu chính" onKeyDown={keepFocus} onCancel={(event) => { event.preventDefault(); closeDialog(); }}>
           <div className={styles.menuTop}>
             <Image src="/images/huda-logo.webp" alt="HUDA" width={96} height={64} />
-            <button ref={closeButton} type="button" onClick={closeDialog} aria-label="Đóng menu">×</button>
+            <button ref={closeButton} className="huda-close" type="button" onClick={closeDialog} aria-label="Đóng menu">×</button>
           </div>
           <nav aria-label="Điều hướng mobile">
             {navigation.map(([label, href]) => (
@@ -98,12 +98,12 @@ export function SiteHeader({ onLight = false, activeSection, variant }: { onLigh
         <dialog ref={dialog} className={styles.searchDialog} aria-label="Tìm kiếm" onKeyDown={keepFocus} onCancel={(event) => { event.preventDefault(); closeDialog(); }}>
           <div className={styles.menuTop}>
             <Image src="/images/huda-logo.webp" alt="HUDA" width={96} height={64} />
-            <button type="button" onClick={closeDialog} aria-label="Đóng tìm kiếm">×</button>
+            <button className="huda-close" type="button" onClick={closeDialog} aria-label="Đóng tìm kiếm">×</button>
           </div>
           <p className={styles.searchTagline}>Đậm tình<br />miền Trung</p>
           <form action="/tim-kiem/" role="search" className={styles.overlayForm}>
             <input ref={searchInput} type="search" name="q" aria-label="Từ khóa" placeholder="Nhập nội dung cần tìm kiếm..." required maxLength={160} />
-            <button type="submit" aria-label="Tìm"><Image src="/images/search.svg" alt="" width={22} height={22} /></button>
+            <button className="huda-control" type="submit" aria-label="Tìm"><Image src="/images/search.svg" alt="" width={22} height={22} /></button>
           </form>
           <p className={styles.tabletLabel}>Gợi ý từ khóa</p>
           <nav className={styles.shortcuts} aria-label="Gợi ý tìm kiếm">

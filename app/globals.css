@@ -86,6 +86,92 @@ a, button { -webkit-tap-highlight-color: transparent; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--secondary); outline-offset: 4px; }
 img { max-width: 100%; }
 
+.huda-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 50px;
+  padding: 5px 5px 5px 23px;
+  border: 1px solid var(--button-border, transparent);
+  border-radius: var(--radius-pill);
+  background-color: var(--button-bg, var(--primary));
+  color: var(--button-fg, var(--white));
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.huda-button:not(:has(> .huda-arrow)) { padding-inline: 23px; }
+.huda-arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--button-circle-size, 38px);
+  aspect-ratio: 1;
+  border: 1px solid var(--button-border, transparent);
+  border-radius: 50%;
+  background-color: var(--button-circle, var(--white));
+  color: var(--button-arrow, var(--button-bg, var(--primary)));
+  transition: inherit;
+}
+.huda-arrow::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  mask: url("/images/arrow.svg") center / contain no-repeat;
+}
+.huda-button--outline {
+  --button-bg: transparent;
+  --button-fg: var(--black);
+  --button-border: #a5a5a5;
+  --button-circle: transparent;
+  --button-arrow: currentColor;
+}
+.huda-button--store {
+  --button-bg: var(--white);
+  --button-fg: var(--black);
+  --button-circle: var(--primary);
+  --button-arrow: var(--white);
+}
+.huda-button--contact {
+  --button-bg: transparent;
+  --button-fg: var(--white);
+  --button-border: var(--button-fg);
+  --button-circle: transparent;
+  --button-arrow: currentColor;
+}
+.huda-button--search { --button-circle-size: 50px; min-height: 66px; padding: 7px 7px 7px 23px; }
+.huda-close {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--black);
+  color: var(--white);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+.huda-button:disabled { opacity: .6; cursor: default; }
+.huda-control { cursor: pointer; transition: background-color 150ms ease; }
+@media (hover: hover) {
+  .huda-control:not(:disabled):hover { background-color: color-mix(in srgb, currentColor 12%, transparent); }
+  .huda-button:not(:disabled):hover, .huda-button-owner:hover .huda-button { --button-bg: #737373; }
+  .huda-button--outline:not(:disabled):hover { --button-bg: #f8f7f3; }
+  .huda-button--store:not(:disabled):hover { --button-bg: #3f805f; --button-fg: var(--white); --button-circle: var(--white); --button-arrow: var(--primary); }
+  .huda-button--contact:not(:disabled):hover { --button-bg: transparent; --button-fg: var(--button-contact-hover, #d6d6d6); }
+  .huda-close:hover { background-color: #0b3a2a; }
+}
+.huda-button:not(:disabled):active, .huda-button-owner:active .huda-button { --button-bg: var(--black); }
+.huda-button--outline:not(:disabled):active { --button-bg: #e4e4e4; }
+.huda-button--store:not(:disabled):active { --button-bg: var(--primary); --button-fg: var(--white); --button-circle: var(--white); --button-arrow: var(--primary); }
+.huda-button--contact:not(:disabled):active { --button-bg: transparent; --button-fg: var(--black); }
+.huda-close:active { background-color: var(--black); }
+.huda-control:not(:disabled):active { background-color: color-mix(in srgb, currentColor 24%, transparent); }
+
 @media (max-width: 1023px) {
   :root { --grid-margin: 24px; --grid-gutter: 16px; --grid-columns: 4; }
 }

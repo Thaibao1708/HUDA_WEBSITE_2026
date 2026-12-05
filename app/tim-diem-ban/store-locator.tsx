@@ -24,9 +24,6 @@ function Artwork({ group }: { group: "hero" | "empty" | "cta" }) {
   </div>;
 }
 
-function Arrow({ green = false }: { green?: boolean }) {
-  return <span className={styles.arrow} aria-hidden="true"><Image src={`/images/stores/arrow${green ? "-green" : ""}.svg`} alt="" width={18} height={18} /></span>;
-}
 
 function MapDialog({ store, onClose }: { store: Store; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -60,9 +57,7 @@ function MapDialog({ store, onClose }: { store: Store; onClose: () => void }) {
   return <dialog ref={dialog} className={styles.dialog} aria-labelledby="map-title"
     onCancel={(event) => { event.preventDefault(); onClose(); }} onKeyDown={containFocus}>
     <div className={styles.mapCard}>
-      <button ref={close} className={styles.closeIcon} type="button" aria-label="Đóng bản đồ" onClick={onClose}>
-        <Image src="/images/stores/close.svg" alt="" width={44} height={44} />
-      </button>
+      <button ref={close} className={`${styles.closeIcon} huda-close`} type="button" aria-label="Đóng bản đồ" onClick={onClose}>×</button>
       <div className={styles.mapHeading}><h2 id="map-title">{store.name}</h2><p>{store.address}</p></div>
       <iframe inert className={styles.mapFrame} title={`Bản đồ: ${store.name}`} src={`${maps}?q=${query}&output=embed`} tabIndex={-1} referrerPolicy="no-referrer" />
       <dl className={styles.mapDetails}>
@@ -70,9 +65,9 @@ function MapDialog({ store, onClose }: { store: Store; onClose: () => void }) {
         <dt>Điện thoại</dt><dd>{store.phone}</dd>
       </dl>
       <div className={styles.mapActions}>
-        <a ref={directions} className={styles.button} href={chain ? `${maps}/search/?api=1&query=${query}` : `${maps}/dir/?api=1&destination=${query}`}
-          target="_blank" rel="noopener noreferrer">Chỉ đường <Arrow green /></a>
-        <button ref={closeBottom} className={`${styles.button} ${styles.closeBottom}`} type="button" onClick={onClose}>Đóng <Arrow green /></button>
+        <a ref={directions} className="huda-button" href={chain ? `${maps}/search/?api=1&query=${query}` : `${maps}/dir/?api=1&destination=${query}`}
+          target="_blank" rel="noopener noreferrer">Chỉ đường <span className="huda-arrow" aria-hidden="true" /></a>
+        <button ref={closeBottom} className={`${styles.closeBottom} huda-button huda-button--outline`} type="button" onClick={onClose}>Đóng <span className="huda-arrow" aria-hidden="true" /></button>
       </div>
     </div>
   </dialog>;
@@ -107,7 +102,7 @@ export function StoreLocator() {
             <option value="">Chọn quận / huyện</option>
             {districts.map((name) => <option key={name}>{name}</option>)}
           </select>
-          <button className={`${styles.button} ${styles.light}`} type="submit">Tìm điểm bán <Arrow /></button>
+          <button className="huda-button huda-button--store" type="submit">Tìm điểm bán <span className="huda-arrow" aria-hidden="true" /></button>
         </form>
       </div>
       <Artwork group={empty ? "empty" : "hero"} />
@@ -116,7 +111,7 @@ export function StoreLocator() {
     {empty ? <section className={`${styles.container} ${styles.empty}`} aria-labelledby="empty-title">
       <h2 id="empty-title">Chưa có điểm bán trong khu vực này</h2>
       <p>{emptyCopy}</p>
-      <Link className={styles.button} href="/lien-he/">Liên hệ với HUDA <Arrow green /></Link>
+      <Link className="huda-button" href="/lien-he/">Liên hệ với HUDA <span className="huda-arrow" aria-hidden="true" /></Link>
     </section> : <>
       <section className={styles.container} aria-label="Danh sách điểm bán">
         <p className={styles.dataNote}>Chỉ hiển thị điểm bán có dữ liệu được xác thực.</p>
@@ -126,19 +121,19 @@ export function StoreLocator() {
             <p>{store.address}</p>
             <p>Giờ mở cửa: {store.hours}<br />Điện thoại: <a href={`tel:${store.phone.replaceAll(" ", "")}`}>{store.phone}</a></p>
           </div>
-          <button className={styles.pin} type="button" aria-label={`Mở bản đồ: ${store.name}`} aria-haspopup="dialog"
+          <button className={`${styles.pin} huda-control`} type="button" aria-label={`Mở bản đồ: ${store.name}`} aria-haspopup="dialog"
             onClick={(event) => { mapTrigger.current = event.currentTarget; setSelected(store); }}>
             <picture><source media="(max-width: 767px)" srcSet="/images/stores/pin-mobile.svg" />
               <Image src="/images/stores/pin.svg" alt="" width={48} height={48} /></picture><span>Mở bản đồ</span>
           </button>
         </article>)}
         {/* ponytail: four records only; enable pagination when more verified stores are supplied. */}
-        <div className={styles.more}><button className={`${styles.button} ${styles.placeholder}`} type="button" disabled>Xem thêm điểm bán <Arrow green /></button></div>
+        <div className={styles.more}><button className="huda-button huda-button--outline" type="button" disabled>Xem thêm điểm bán <span className="huda-arrow" aria-hidden="true" /></button></div>
       </section>
       <section className={`${styles.container} ${styles.cta}`} aria-labelledby="store-contact">
         <span className={styles.quote} aria-hidden="true">“</span>
         <h2 id="store-contact">Không thấy điểm bán phù hợp? Hãy liên hệ với HUDA.</h2>
-        <Link className={styles.button} href="/lien-he/">Liên hệ <Arrow green /></Link>
+        <Link className="huda-button huda-button--outline" href="/lien-he/">Liên hệ <span className="huda-arrow" aria-hidden="true" /></Link>
         <Artwork group="cta" />
       </section>
     </>}

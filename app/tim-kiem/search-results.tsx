@@ -48,7 +48,7 @@ function Results({ input }: { input: string }) {
   return <>
     <form action="/tim-kiem/" role="search" className={styles.form}>
       <input type="search" name="q" aria-label="Từ khóa" placeholder="Nhập nội dung cần tìm kiếm..." maxLength={160} defaultValue={input} />
-      <button className={styles.primary} type="submit">Tìm <span aria-hidden="true">→</span></button>
+      <button className="huda-button huda-button--search" type="submit">Tìm <span className="huda-arrow" aria-hidden="true" /></button>
     </form>
     {query && results !== "error" && <div className={styles.filters} role="group" aria-label="Loại nội dung">
       {types.map((label) => <button key={label} type="button" aria-pressed={type === label} onClick={() => { setType(label); setPage(1); }}>{label}</button>)}
@@ -63,13 +63,13 @@ function Results({ input }: { input: string }) {
     ) : results === "error" ? (
       <section className={styles.message}>
         <div role="alert"><b className={styles.stateIcon} aria-hidden="true">!</b><h2>Không thể tải kết quả lúc này</h2><p>Vui lòng thử lại.</p></div>
-        <button className={styles.primary} type="button" onClick={() => window.location.reload()}>Thử lại</button>
+        <button className="huda-button" type="button" onClick={() => window.location.reload()}>Thử lại</button>
       </section>
     ) : !filtered.length ? (
       <section className={styles.message}>
         <div role="status"><b className={styles.stateIcon} aria-hidden="true">⌕</b><h2>Không tìm thấy kết quả phù hợp</h2><p>Thử từ khóa khác hoặc xem các trang gợi ý.</p></div>
         <nav className={styles.suggestions} aria-label="Trang gợi ý">{suggestions.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</nav>
-        <Link href="/tim-kiem/" className={styles.primary}>Xóa từ khóa</Link>
+        <Link href="/tim-kiem/" className="huda-button">Xóa từ khóa</Link>
       </section>
     ) : (
       <section className={styles.results} aria-label="Danh sách kết quả">

@@ -31,14 +31,14 @@ export function NewsList() {
     </div>
     <p role="status" className={styles.srOnly}>{matches.length ? `${matches.length} bài viết` : "Chưa có bài viết nào"}</p>
     {!matches.length ? <section className={`${styles.wrap} ${styles.empty}`} aria-labelledby="empty-news">
-      <div><span className={styles.emptyIcon} aria-hidden="true">−</span><h2 id="empty-news">Chưa có bài viết nào</h2><p>Hãy chọn bộ lọc khác để xem thêm bài viết.</p><Link href="/">Về trang chủ</Link></div>
+      <div><span className={styles.emptyIcon} aria-hidden="true">−</span><h2 id="empty-news">Chưa có bài viết nào</h2><p>Hãy chọn bộ lọc khác để xem thêm bài viết.</p><Link href="/" className="huda-button">Về trang chủ <span className="huda-arrow" aria-hidden="true" /></Link></div>
     </section> : <>
       {featured && <section className={`${styles.wrap} ${styles.featured}`} aria-labelledby="featured-news">
-        <Link href={newsHref(featured.slug)} className={styles.featuredCard}>
+        <Link href={newsHref(featured.slug)} className={`${styles.featuredCard} huda-button-owner`}>
           <Image src={newsImage(featured.image)} alt="" width={1200} height={794} loading="eager" />
           <p className={styles.tabletMeta}>Tin nổi bật · <time dateTime={featured.date}>{displayDate(featured.date)}</time></p>
           <h2 id="featured-news">{featured.cardTitle}</h2>
-          <span className={styles.pill}>Đọc bài viết <span aria-hidden="true">↗</span></span>
+          <span className={`${styles.pill} huda-button`}>Đọc bài viết <span className="huda-arrow" aria-hidden="true" /></span>
         </Link>
       </section>}
       {cards.length > 0 && <section className={`${styles.wrap} ${styles.list}`} aria-label="Danh sách tin">
@@ -47,7 +47,7 @@ export function NewsList() {
       </section>}
       <section className={`${styles.wrap} ${styles.cta}`} aria-labelledby="news-story">
         <span aria-hidden="true">“</span><h2 id="news-story">Đọc những câu chuyện làm nên “Đậm tình miền Trung”</h2>
-        <Link className={styles.pill} href="/ve-huda/">Xem câu chuyện <span aria-hidden="true">↗</span></Link>
+        <Link className="huda-button" href="/ve-huda/">Xem câu chuyện <span className="huda-arrow" aria-hidden="true" /></Link>
         <div className={styles.ctaArt}>{["lantern", "coast", "rice"].map((name) => <picture key={name}>
           <source media="(min-width: 1024px)" srcSet={newsImage(`${name}-cover`)} />
           <Image src={newsImage(`${name}-card`)} alt="" width={260} height={340} />

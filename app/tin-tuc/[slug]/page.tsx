@@ -38,7 +38,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         {copy.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         <h2>Về HUDA</h2>
         {aboutHuda.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-        <Link className={styles.pill} href="/tin-tuc/">Quay lại danh sách tin <span aria-hidden="true">↗</span></Link>
+        <Link className={`${styles.pill} huda-button`} href="/tin-tuc/">Quay lại danh sách tin <span className="huda-arrow" aria-hidden="true" /></Link>
       </div>
     </article>
     <section className={`${styles.wrap} ${styles.related}`} aria-labelledby="related-news">
