@@ -59,7 +59,7 @@ test("phân trang sáu kết quả, lọc loại và mở đúng nguồn Về HU
   await expect(pager.getByRole("button", { name: "Trang trước" })).toBeDisabled();
   await pager.getByRole("button", { name: "Trang sau" }).press("Enter");
   await expect(pager.getByRole("button", { name: "Trang 2" })).toHaveAttribute("aria-current", "page");
-  await expect(results.getByRole("link", { name: /Ice Blast/i })).toBeVisible();
+  await expect(results.getByRole("link", { name: "Xem chi tiết: HUDA Ice Blast", exact: true })).toHaveAttribute("href", "/san-pham/huda-ice-blast/");
   await pager.getByRole("button", { name: "Trang sau" }).press("Enter");
   await expect(pager.getByRole("button", { name: "Trang 3" })).toHaveAttribute("aria-current", "page");
   await expect(pager.getByRole("button", { name: "Trang sau" })).toBeDisabled();
@@ -74,6 +74,10 @@ test("phân trang sáu kết quả, lọc loại và mở đúng nguồn Về HU
   await expect(results.getByText("Tin tức", { exact: true })).toBeVisible();
   await results.getByRole("link", { name: /Ice Blast/i }).click();
   await expect(page).toHaveURL("/tin-tuc/huda-ice-blast-2018/");
+  await page.goto("/tim-kiem/?q=ice+blast");
+  await filters.getByRole("button", { name: "Sản phẩm", exact: true }).click();
+  await results.getByRole("link", { name: "Xem chi tiết: HUDA Ice Blast", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "HUDA Ice Blast" })).toBeVisible();
 });
 
 test("tìm mốc lịch sử Về HUDA và mở đúng mục từ gợi ý tablet", async ({ page }) => {

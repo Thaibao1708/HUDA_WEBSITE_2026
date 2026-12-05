@@ -20,17 +20,25 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
   const specs = [
     ["Dung tích", product.volume],
     ["Nồng độ cồn", product.alcohol],
-    ["Thành phần", "Nước, đại mạch, ngũ cốc, hoa bia"],
+    ["Thành phần", product.ingredients ?? "Nước, đại mạch, ngũ cốc, hoa bia"],
     ["Quy cách", product.packaging.replace(" · ", " - ")],
   ];
-  const related = products.filter((item) => item !== product);
+  const related = products.filter((item) => item !== product && (
+    slug === "huda-gold" || slug === "huda-ice-twist"
+      ? item.slug === "huda-original" || item.slug === "huda-ice-blast"
+      : item.slug !== "huda-ice-blast"
+  )).slice(0, 2);
 
   return <div className={styles.page}>
     <SiteHeader variant="light" />
     <main className={styles.container}>
       <div className={styles.detailBreadcrumb}><ProductBreadcrumb name={product.name} /></div>
       <div className={styles.detail}>
-        <ProductImage product={product} detail />
+        {slug === "huda-ice-blast" ? <figure className={styles.blastArt}>
+          <ProductImage product={product} detail />
+          <figcaption>Người dưới 18 tuổi<br />không được uống rượu bia</figcaption>
+          <Image src="/images/catalog/huda-ice-blast-warning.webp" width={235} height={62} alt="18+; không uống rượu bia khi mang thai hoặc lái xe" />
+        </figure> : <ProductImage product={product} detail />}
         <div className={styles.detailCopy}>
           <h1 tabIndex={-1}>{product.name}</h1>
           <ProductChips product={product} />
@@ -49,7 +57,7 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
         <h2 id="related-title">{slug === "huda-original" && <span className={styles.wideCopy}>Khám phá thêm</span>}<span className={slug === "huda-original" ? styles.compactCopy : undefined}>Sản phẩm khác</span></h2>
         <div className={styles.relatedGrid}>{related.map((item) => <article className={styles.relatedCard} key={item.slug}>
           <div className={styles.relatedImage}>
-            <Image src={`/images/catalog/${item.slug}-mobile.webp`} width={240} height={760} alt={`Chai bia ${item.name}`} />
+            <Image src={`/images/catalog/${item.slug}-mobile.webp`} width={item.packaging === "Lon" ? 341 : 240} height={item.packaging === "Lon" ? 640 : 760} alt={`Bao bì ${item.name}`} />
           </div>
           <h3>{item.name}</h3>
           <div className={styles.relatedInfo}><ProductChips product={item} /><ProductLink href={`/san-pham/${item.slug}/`} label="Xem chi tiết" name={item.name} /></div>

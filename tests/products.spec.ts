@@ -5,6 +5,7 @@ const products = [
   { name: "HUDA ORIGINAL", slug: "huda-original", alcohol: "4,7% vol", volume: "330 ml (chai)", description: /Bia lager nấu tại Huế/ },
   { name: "HUDA Gold", slug: "huda-gold", alcohol: "4,7% vol", volume: "330 ml", description: /Dòng bia pilsner nấu và đóng chai tại Huế/ },
   { name: "HUDA Ice Twist", slug: "huda-ice-twist", alcohol: "4,2% vol", volume: "330 ml / 250 ml", description: /Mang đến trải nghiệm bia Lager/ },
+  { name: "HUDA Ice Blast", slug: "huda-ice-blast", alcohol: "4,7% vol", volume: "330 ml (lon)", description: /−1°C/ },
 ];
 
 test("khách xem danh sách và mở từng chi tiết sản phẩm tĩnh", async ({ page }) => {
@@ -19,9 +20,10 @@ test("khách xem danh sách và mở từng chi tiết sản phẩm tĩnh", asyn
       await expect(page.getByRole("heading", { name: "Sản phẩm", exact: true })).toBeFocused();
       expect((await new AxeBuilder({ page }).include("main").analyze()).violations).toEqual([]);
     }
-    const card = page.getByRole("article", { name: product.name });
-    await expect(card.getByText(product.description)).toBeVisible();
-    const image = card.getByRole("img", { name: `Chai bia ${product.name}` });
+    if (product.slug === "huda-ice-blast") await page.getByText("Xem thêm", { exact: true }).click();
+    const card = page.getByRole("article", { name: product.name, exact: true });
+    await expect(card.getByText(product.description).filter({ visible: true })).toBeVisible();
+    const image = card.getByRole("img", { name: `Bao bì ${product.name}` });
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
     const link = card.getByRole("link", { name: /Xem chi tiết/ });
@@ -47,10 +49,41 @@ test("khách xem danh sách và mở từng chi tiết sản phẩm tĩnh", asyn
     await expect(detail.locator("dd").getByText(product.volume, { exact: true })).toBeVisible();
     await expect(detail.getByRole("link", { name: "Tìm điểm bán" })).toHaveAttribute("href", /\/tim-diem-ban\/?$/);
     const related = detail.getByRole("region", { name: /Sản phẩm khác|Khám phá thêm/ });
-    for (const other of products.filter((item) => item !== product)) {
+    const relatedSlugs = {
+      "huda-original": ["huda-gold", "huda-ice-twist"],
+      "huda-gold": ["huda-original", "huda-ice-blast"],
+      "huda-ice-twist": ["huda-original", "huda-ice-blast"],
+      "huda-ice-blast": ["huda-original", "huda-gold"],
+    }[product.slug]!;
+    await expect(related.getByRole("link", { name: /Xem chi tiết/ })).toHaveCount(2);
+    for (const other of products.filter((item) => relatedSlugs.includes(item.slug))) {
       await expect(related.getByRole("link", { name: new RegExp(other.name, "i") })).toHaveAttribute("href", new RegExp(`/san-pham/${other.slug}/?$`));
     }
   }
+});
+
+test("Xem thêm mở hai phiên bản lon và Ice Blast bằng bàn phím", async ({ page }) => {
+  await page.goto("/san-pham/");
+  await page.getByRole("button", { name: "Tôi đủ 18 tuổi" }).click();
+  const cards = page.getByRole("main").getByRole("article");
+  await expect(cards).toHaveCount(3);
+  const more = page.locator("summary").filter({ hasText: "Xem thêm" });
+  await cards.last().getByRole("link").focus();
+  await page.keyboard.press("Tab");
+  await expect(more).toBeFocused();
+  await expect(more).toHaveCSS("outline-style", "solid");
+  await page.keyboard.press("Enter");
+  await expect(cards.getByRole("heading")).toHaveText(["HUDA ORIGINAL", "HUDA Gold", "HUDA Ice Twist", "HUDA Gold (lon)", "HUDA Ice Twist (lon)", "HUDA Ice Blast"]);
+  for (const [name, slug] of [["Gold", "gold"], ["Ice Twist", "ice-twist"]]) {
+    const card = cards.filter({ has: page.getByRole("heading", { name: `HUDA ${name} (lon)`, exact: true }) });
+    await expect(card.getByRole("link")).toHaveAttribute("href", `/san-pham/huda-${slug}/`);
+    const image = card.getByRole("img");
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
+  }
+  await expect(page.getByText("Thu gọn", { exact: true })).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(cards).toHaveCount(3);
 });
 
 test("slug không tồn tại trả về trang 404 tĩnh", async ({ page }) => {
@@ -68,11 +101,12 @@ for (const width of [1920, 768, 390]) {
     await page.goto("/san-pham/");
     await page.getByRole("button", { name: "Tôi đủ 18 tuổi", exact: true }).click();
 
+    await page.getByText("Xem thêm", { exact: true }).click();
     for (const slug of ["", ...products.map((product) => product.slug)]) {
       if (slug) expect((await page.goto(`/san-pham/${slug}/`))?.status()).toBe(200);
       const main = page.getByRole("main");
       await expect(main.getByRole("heading", { level: 1 })).toBeVisible();
-      for (const image of await main.getByRole("img", { name: /^Chai bia/ }).all()) {
+      for (const image of await main.getByRole("img", { name: /^(Bao bì|Lon bia)/ }).all()) {
         await image.scrollIntoViewIfNeeded();
         await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
       }
