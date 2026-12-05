@@ -28,13 +28,14 @@
 .buttonLight span { color: white; background: var(--primary); }
 .productGrid, .newsGrid { display: grid; margin-top: 70px; grid-template-columns: repeat(3, 1fr); gap: 32px; }
 .productGrid { grid-template-columns: minmax(0, 1fr); margin-bottom: 48px; }
-.productGrid article { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: center; min-height: 850px; padding: clamp(24px, 6vw, 110px); border-radius: 28px; background: #e9eee7; }
-.productGrid > :nth-child(even) img { grid-column: 1; grid-row: 1; }
-.productGrid > :nth-child(even) article > div { grid-column: 2; grid-row: 1; }
-.productGrid img { width: 100%; height: 470px; object-fit: contain; transition: transform .3s ease; }
+.productGrid article { display: grid; grid-template: "info art" 1fr "copy art" 1fr / repeat(2, minmax(0, 1fr)); gap: 0 32px; align-items: center; min-height: 850px; padding: clamp(24px, 6vw, 110px); border-radius: 28px; background: #e9eee7; }
+.productGrid > :nth-child(even) article { grid-template-areas: "art info" "art copy"; }
+.productInfo { grid-area: info; align-self: end; }
+.productCopy { grid-area: copy; align-self: start; }
+.productGrid img { grid-area: art; width: 100%; height: 470px; object-fit: contain; transition: transform .3s ease; }
 .productGrid article:hover img { transform: translateY(-12px) rotate(1deg); }
 .productGrid h3 { margin: 20px 0 8px; font-size: 28px; font-weight: 400; }
-.productGrid a { color: var(--primary); }
+
 .news { width: auto; margin-inline: 10px; padding-inline: max(24px, calc((100% - 1440px) / 2)); border-radius: 35px; background: #007a3d; color: white; text-align: center; }
 .news .kicker, .newsGrid p { color: inherit; }
 .newsGrid { margin-bottom: 48px; text-align: left; }
@@ -75,8 +76,7 @@
 }
 
 @media (max-width: 1023px) {
-  .productGrid article { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .productGrid > :nth-child(even) article > div, .productGrid > :nth-child(even) img { grid-column: auto; grid-row: auto; }
+  .productGrid article, .productGrid > :nth-child(even) article { grid-template: "info" "copy" "art" / minmax(0, 1fr); min-height: 0; }
 }
 
 @media (max-width: 767px) {
@@ -84,7 +84,11 @@
   .intro, .milestones, .products, .news { padding-block: 40px; }
   .intro > div:nth-child(2) { padding-top: 0; }
   .intro > div:nth-child(2) p { margin-bottom: 20px; font-size: 16px; line-height: 24px; }
-  .introArt img { width: 34%; }
+  .introArt { gap: 0; }
+  /* The WebP artwork already includes the tilt and a light canvas. */
+  .introArt img { width: 57%; flex: none; }
+  .introArt img:first-child { clip-path: polygon(11% 14%, 75% 5%, 89% 79%, 24% 87%); }
+  .introArt img:last-child { margin-inline-start: -14%; clip-path: polygon(18% 7%, 89% 19%, 81% 82%, 11% 70%); }
   .timeline { margin-top: 20px; }
   .timeline article { display: grid; grid-template-columns: 76px 1fr; align-items: center; min-height: 110px; gap: 12px; padding: 16px; }
   .timeline strong { font-size: 36px; }
@@ -94,8 +98,13 @@
   .story h2 { margin-bottom: 16px; }
   .story > div > p:not(.kicker) { margin-bottom: 16px; font-size: 16px; line-height: 1.5; }
   .productGrid, .newsGrid { margin-top: 32px; }
-  .productGrid article { gap: 16px; }
-  .productGrid img { height: 320px; }
+  .productGrid article, .productGrid > :nth-child(even) article { grid-template-areas: "info" "art" "copy"; gap: 20px; padding-inline: 0; border-radius: 0; background: transparent; }
+  .productGrid > :not(:first-child) { border-top: 1px solid var(--neutral-4); }
+  .productGrid h3, .productCopy p { margin: 0; }
+  .productSpecs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+  .productSpecs span { padding: 6px 12px; border: 1px solid var(--neutral-4); border-radius: var(--radius-pill); }
+  .productGrid img { height: clamp(280px, 103.6vw, 404px); }
+  .productCopy a { margin-top: 18px; }
   .newsGrid img { height: 220px; }
   .newsGrid h3 { font-size: 22px; }
   .storeCta { height: auto; min-height: 608px; }

@@ -169,9 +169,11 @@
   .hero, .heroEmpty { margin: 0; border-radius: 0; padding: 72px 24px 240px; min-height: 732px; }
   .heroEmpty { min-height: 492px; padding-bottom: 48px; }
   .heroEmpty .heroArt { display: none; }
-  .hero h1 { font-size: clamp(40px, 13vw, 56px); margin: 32px 0 20px; min-height: 128px; line-height: 1.1; }
+  .hero h1 { font-size: clamp(40px, 14.36vw, 56px); font-weight: 400; margin: 32px 0 20px; line-height: 1.15; }
+  .hero h1 br { display: none; }
   .filters { display: grid; gap: 20px; }
-  .filters select { width: 100%; }
+  .filters select { width: 100%; padding-inline: 24px 48px; background-position: right 24px center; font-size: 16px; }
+  .filters .button { font-size: 16px; }
   .heroArt { display: block; inset: auto 0 0; height: 240px; }
   .heroArt picture:first-child { width: min(44%, 170px); top: -9px; left: 41%; }
   .heroArt picture:last-child { width: min(44%, 170px); top: 98px; left: 3%; }

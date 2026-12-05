@@ -44,7 +44,16 @@ export default function Home() {
       <div><p className={styles.kicker}>ĐẬM TÌNH MIỀN TRUNG</p><h2 id="story-heading">Câu chuyện</h2><p>Đó là cách HUDA kể về con người, ẩm thực và vùng đất đã nuôi dưỡng bản sắc của mình.</p><h3>Con người</h3><p>Cùng cộng đồng, HUDA gửi quà Tết đến các hộ gia đình có hoàn cảnh đặc biệt tại nhiều tỉnh miền Trung, nơi nghĩa tình luôn được đặt lên trước.</p><Link className={styles.buttonLight} href="/ve-huda">Khám phá câu chuyện <span>↗</span></Link></div>
     </section></Reveal>
 
-    <section className={styles.products} aria-labelledby="products-heading"><p className={styles.kicker}>KHÁM PHÁ</p><h2 id="products-heading">Sản phẩm nổi bật</h2><div className={styles.productGrid}>{products.map(([name, image, abv, size, description]) => <Reveal key={name}><article><div><h3>{name}</h3><p>{description}</p><p>{abv} vol <span>•</span> {size}</p><Link href="/san-pham">Xem chi tiết ↗</Link></div><Image src={image} alt={`Bia ${name}`} width={430} height={570} /></article></Reveal>)}</div><Link className={styles.button} href="/san-pham">Xem tất cả sản phẩm <span>↗</span></Link></section>
+    <section className={styles.products} aria-labelledby="products-heading"><p className={styles.kicker}>KHÁM PHÁ</p><h2 id="products-heading">Sản phẩm nổi bật</h2>
+      <div className={styles.productGrid}>
+        {products.map(([name, image, abv, size, description]) => <Reveal key={name}><article>
+          <div className={styles.productInfo}><h3>{name}</h3><p className={styles.productSpecs}><span>{size}</span> <span>{abv} vol</span></p></div>
+          <Image src={image} alt={`Bia ${name}`} width={430} height={570} />
+          <div className={styles.productCopy}><p>{description}</p><Link className={styles.button} href="/san-pham">Xem chi tiết <span aria-hidden="true">↗</span></Link></div>
+        </article></Reveal>)}
+      </div>
+      <Link className={styles.button} href="/san-pham">Xem tất cả sản phẩm <span>↗</span></Link>
+    </section>
 
     <section className={styles.news} aria-labelledby="news-heading"><p className={styles.kicker}>CẬP NHẬT</p><h2 id="news-heading">Tin tức &amp; hoạt động</h2><div className={styles.newsGrid}>{news.map(([date, title, image]) => <Reveal key={title}><article><Image src={image} alt="" width={700} height={450} /><p>{date}</p><h3>{title}</h3></article></Reveal>)}</div><Link className={styles.button} href="/tin-tuc">Xem tất cả tin tức <span>↗</span></Link></section>
 

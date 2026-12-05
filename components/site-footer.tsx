@@ -6,7 +6,7 @@ const columns = [
   {
     id: "explore",
     title: "Khám phá",
-    links: [["Về HUDA", "/ve-huda"], ["Sản phẩm", "/san-pham"], ["Đậm tình miền Trung", "/ve-huda"], ["Tin tức & hoạt động", "/tin-tuc"]],
+    links: [["Về HUDA", "/ve-huda"], ["Sản phẩm", "/san-pham"], ["Tin tức & hoạt động", "/tin-tuc"]],
   },
   {
     id: "support",
