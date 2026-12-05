@@ -107,8 +107,8 @@
   .story3 .storyText { min-height: 230px; background: linear-gradient(rgb(0 0 0 / 70%), rgb(0 0 0 / 70%)), #007a3d; }
   .desktopCopy { display: none; }
   .mobileMilestones { display: grid; }
-  .mobileMilestones span { display: block; }
-  .mobileMilestones b { display: inline-block; width: 58px; font-weight: 300; }
+  .mobileMilestones > span { display: grid; grid-template-columns: 58px minmax(0, 1fr); }
+  .mobileMilestones b { font-weight: 300; }
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {

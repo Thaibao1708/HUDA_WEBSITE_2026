@@ -68,7 +68,7 @@ export default function AboutPage() {
                   <h3 id={"id" in story ? story.id : undefined} tabIndex={"id" in story ? -1 : undefined}>{story.title}</h3>
                   {story.milestones ? (
                     <p className={styles.mobileMilestones}>
-                      {aboutMilestones.map(([year, copy]) => <span key={year}><b>{year}</b> {copy}</span>)}
+                      {aboutMilestones.map(([year, copy]) => <span key={year}><b>{year}</b> <span>{copy}</span></span>)}
                     </p>
                   ) : null}
                   <p className={story.milestones ? styles.desktopCopy : undefined}>{story.copy}</p>
