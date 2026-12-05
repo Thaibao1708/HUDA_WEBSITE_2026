@@ -42,13 +42,15 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
         <div className={styles.detailCopy}>
           <h1 tabIndex={-1}>{product.name}</h1>
           <ProductChips product={product} />
-          <ProductLink href="/tim-diem-ban/" label="Tìm điểm bán" variant="store" />
+          <ProductLink href="/tim-diem-ban/" label="Tìm điểm bán" />
           <section className={styles.description}>
             <h2>Mô tả</h2>
             <p><span className={styles.wideCopy}>{product.detail}</span><span className={styles.compactCopy}>{product.compactDetail}</span></p>
           </section>
           <details className={styles.specs} open>
-            <summary>Thông số</summary>
+            <summary>Thông số<svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M13 17l7 7 7-7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg></summary>
             <dl>{specs.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
           </details>
         </div>

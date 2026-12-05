@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { MoreProducts } from "./more-products";
 import { ProductBreadcrumb, ProductChips, ProductImage, ProductLink } from "./product-ui";
 import { products, type Product } from "./products";
 import styles from "./products.module.css";
@@ -42,19 +43,10 @@ export default function ProductList() {
         <div className={styles.listRows}>{products.filter(({ packaging }) => packaging !== "Lon").map((product) =>
           <ProductCard key={product.slug} product={product} format={variants.includes(product) ? "Chai" : undefined} />
         )}</div>
-        <details className={styles.more}>
-          <summary>
-            <svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true">
-              <rect x="1" y="1" width="70" height="70" rx="35" stroke="currentColor" strokeWidth="2" />
-              <path d="M24 30L36 42L48 30" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            <span className={styles.moreLabel}>Xem thêm</span><span className={styles.lessLabel}>Thu gọn</span>
-          </summary>
-          <div className={styles.listRows}>
-            {variants.map((product) => <ProductCard key={product.slug} product={product} format="Lon" />)}
-            {products.filter(({ packaging }) => packaging === "Lon").map((product) => <ProductCard key={product.slug} product={product} />)}
-          </div>
-        </details>
+        <MoreProducts>
+          {variants.map((product) => <ProductCard key={product.slug} product={product} format="Lon" />)}
+          {products.filter(({ packaging }) => packaging === "Lon").map((product) => <ProductCard key={product.slug} product={product} />)}
+        </MoreProducts>
       </div>
       <section className={`${styles.container} ${styles.storeCta}`} aria-labelledby="catalog-store-title">
         <span className={styles.quote} aria-hidden="true">“</span>

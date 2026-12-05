@@ -102,6 +102,8 @@ test("home exposes Figma sections and accessible video controls", async ({ page 
   }
 
   const video = page.getByTestId("hero-video");
+  await expect(video).toHaveAttribute("src", "/video/home-hero-update.mp4");
+  await expect(video).toHaveJSProperty("videoWidth", 1920);
   await expect(video).toHaveJSProperty("muted", true);
   await expect(video).toHaveAttribute("loop", "");
   await expect(video).toHaveAttribute("poster", /home-hero/);
@@ -155,6 +157,10 @@ test("home events and store CTA follow the mobile and desktop layouts", async ({
   await expect(events).toContainText("Vui lòng uống có trách nhiệm.");
   const store = page.getByRole("region", { name: "Tìm điểm bán HUDA chính thức ở gần bạn trên toàn quốc." });
   const action = store.getByRole("link", { name: "Tìm điểm bán", exact: true });
+  await expect(action).toHaveCSS("background-color", "rgb(0, 122, 61)");
+  await expect(action).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect(action.locator(".huda-arrow")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(action.locator(".huda-arrow")).toHaveCSS("color", "rgb(0, 122, 61)");
   const photos = store.locator("picture img");
   await expect(photos).toHaveCount(3);
   expect((await cards.nth(1).boundingBox())!.y).toBeGreaterThan((await cards.first().boundingBox())!.y + 300);
@@ -191,7 +197,7 @@ test("reduced motion prevents autoplay but allows manual playback", async ({ pag
 });
 
 test("unavailable video leaves the hero usable", async ({ page }) => {
-  await page.route("**/video/home-hero.mp4", (route) => route.abort());
+  await page.route("**/video/home-hero-update.mp4", (route) => route.abort());
   await page.getByRole("button", { name: adult }).click();
   const video = page.getByTestId("hero-video");
   await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.error?.code)).toBe(4);
