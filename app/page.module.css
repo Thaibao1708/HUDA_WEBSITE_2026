@@ -48,13 +48,31 @@
 .newsGrid img { display: block; width: 100%; height: 330px; border-radius: 28px; object-fit: cover; }
 .newsGrid h3 { margin: 0; font-size: 26px; font-weight: 400; line-height: 1.25; }
 .news .newsActionWide { display: none; }
-.storeCta { display: grid; min-height: 1100px; padding: 64px max(24px, calc((100% - 1440px) / 2)); margin: 10px; align-content: center; gap: 48px; border-radius: 35px; color: #004727; background: #f8f7f3; }
-.storeArt { display: flex; justify-content: flex-end; align-items: center; gap: 3%; }
-.storeArt img { width: min(29%, 300px); height: auto; }
+.events, .storeCta { width: min(100% - 48px, 1420px); margin-inline: auto; padding-block: 56px 40px; }
+.events { padding-bottom: 56px; }
+.events h2, .storeCta h2 { margin: 0; font-weight: 400; }
+.events h2 { font-size: 32px; line-height: 1.15; }
+.eventsIntro { max-width: 900px; margin: 12px 0 0; color: var(--neutral-2); font-size: 20px; font-weight: 300; line-height: 1.5; }
+.eventsNote { margin: 0; color: var(--neutral-2); font-size: 13px; }
+.events .newsGrid { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-block: 32px; color: white; }
+.eventCaption { position: relative; z-index: 1; display: grid; gap: 8px; }
+.eventCaption time { font-size: 13px; }
+.eventTag { display: none; }
+.storeCta { position: relative; display: grid; justify-items: start; gap: 24px; }
+.storeQuote { color: var(--primary); font-size: 56px; line-height: 1.15; }
+.storeCta .button { background: var(--primary); }
+.storeCta .button:hover { text-decoration: underline; }
+.storeCta .button span::after, .storeTop::after { content: ""; width: 18px; height: 18px; background: var(--primary); mask: url("/images/arrow.svg") center / contain no-repeat; }
+.storeArt { display: flex; width: min(100%, 520px); justify-content: space-between; align-items: center; aspect-ratio: 342 / 230; padding-inline: 4px; }
+.storeArt picture { width: 29%; rotate: 6deg; }
+.storeArt picture:nth-child(2) { width: 34%; align-self: start; margin-top: 6%; rotate: -4deg; }
+.storeArt picture:last-child { rotate: -7deg; }
+.storeArt img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 7; object-fit: cover; border-radius: 8px; }
+.storeArt picture:nth-child(2) img { aspect-ratio: 3 / 4; }
+.storeTop { display: none; }
 .story .kicker { color: white; }
-.storeCta h2 { margin: 0; font-size: 88px; font-weight: 400; }
-@media (max-width: 1023px) { .hero { height: 720px; } .hero h1 { right: 160px; font-size: 76px; } .intro, .milestones, .products, .news { width: calc(100% - 80px); padding: 80px 0; } .intro { gap: 50px; } .story { min-height: 650px; } .story picture { min-width: 0; min-height: 650px; } .story > div { min-width: 0; padding: 60px 40px; } .story h2, .storeCta h2 { font-size: 56px; } .productArt img { height: 350px; } }
-@media (max-width: 767px) { .hero { height: 650px; margin: 0; border-radius: 0 0 24px 24px; } .hero h1 { right: 80px; bottom: 88px; left: 24px; font-size: 62px; letter-spacing: -.03em; } .intro, .milestones, .products, .news { width: auto; margin: 0 24px; padding: 64px 0; } .intro { grid-template-columns: 1fr; gap: 24px; } .intro h3, .milestones h2, .products h2, .news h2 { font-size: 42px; } .intro > div:last-child { padding: 0; } .timeline, .productGrid, .newsGrid { grid-template-columns: 1fr; gap: 16px; } .timeline { margin-top: 40px; } .timeline article { min-height: 220px; } .story { display: flex; flex-direction: column; } .story picture { min-height: 430px; } .story > div { padding: 56px 24px; } .story h2 { font-size: 48px; } .productArt img { height: 360px; } .newsGrid img { height: 260px; } .storeCta { height: 560px; margin: 0; border-radius: 24px; } .storeCta h2 { width: auto; font-size: 48px; line-height: 1.1; } .storeCta > div { width: calc(100% - 48px); } }
+@media (max-width: 1023px) { .hero { height: 720px; } .hero h1 { right: 160px; font-size: 76px; } .intro, .milestones, .products, .news { width: calc(100% - 80px); padding: 80px 0; } .intro { gap: 50px; } .story { min-height: 650px; } .story picture { min-width: 0; min-height: 650px; } .story > div { min-width: 0; padding: 60px 40px; } .story h2 { font-size: 56px; } .productArt img { height: 350px; } }
+@media (max-width: 767px) { .hero { height: 650px; margin: 0; border-radius: 0 0 24px 24px; } .hero h1 { right: 80px; bottom: 88px; left: 24px; font-size: 62px; letter-spacing: -.03em; } .intro, .milestones, .products, .news { width: auto; margin: 0 24px; padding: 64px 0; } .intro { grid-template-columns: 1fr; gap: 24px; } .intro h3, .milestones h2, .products h2, .news h2 { font-size: 42px; } .intro > div:last-child { padding: 0; } .timeline, .productGrid, .newsGrid { grid-template-columns: 1fr; gap: 16px; } .timeline { margin-top: 40px; } .timeline article { min-height: 220px; } .story { display: flex; flex-direction: column; } .story picture { min-height: 430px; } .story > div { padding: 56px 24px; } .story h2 { font-size: 48px; } .productArt img { height: 360px; } .newsGrid img { height: 260px; } }
 @media (prefers-reduced-motion: reduce) { .productArt img { transition: none; } .productGrid article:hover .productArt img { transform: none; } }
 
 @media (min-width: 768px) and (max-width: 1023px) {
@@ -78,7 +96,6 @@
   .newsGrid { grid-template-columns: minmax(0, 1fr); }
   .newsGrid > :not(:first-child) a { display: grid; grid-template-columns: 164px 1fr; column-gap: 24px; align-items: center; }
   .newsGrid > :not(:first-child) img { height: 128px; }
-  .storeCta { min-height: 539px; }
 }
 
 @media (max-width: 1023px) {
@@ -120,8 +137,15 @@
   .newsGrid img { height: 220px; border-radius: 10px; }
   .newsGrid h3 { margin: 14px 8px 0; font-size: 16px; line-height: 1.5; }
   .newsActionCompact { margin-inline-start: 8px; }
-  .storeCta { height: auto; min-height: 608px; }
-  .storeCta > div { width: auto; }
+}
+
+@media (max-width: 1023px) {
+  .events .newsGrid a { position: relative; display: block; padding: 12px 12px 20px; border-radius: 16px; background: linear-gradient(#054d2b, #001c0f); box-shadow: 0 10px 12px rgb(0 0 0 / 25%); }
+  .events .newsGrid img { height: 220px; border-radius: 10px; }
+  .eventCaption { margin: 14px 8px 0; }
+  .events .newsGrid h3 { margin: 0; font-size: 16px; line-height: 1.5; }
+  .eventTag { position: absolute; display: block; top: 22px; left: 22px; padding: 6px 14px; border-radius: var(--radius-pill); color: var(--neutral-3); background: white; font-size: 13px; }
+  .storeCta h2 { max-width: 342px; font-size: 28px; line-height: 1.15; }
 }
 
 @media (min-width: 1024px), (max-width: 767px) {
@@ -143,6 +167,30 @@
   .newsGrid img { height: 100%; border-radius: 0; opacity: .9; }
   .newsGrid a::before { z-index: 1; content: ""; background: linear-gradient(transparent 45%, rgb(5 20 13 / 90%)); }
   .newsGrid h3 { z-index: 1; padding: min(1.46vw, 28px) min(1.25vw, 24px); font-size: clamp(14px, 1.25vw, 24px); font-weight: 300; }
+
+  .events, .storeCta { width: min(74vw, 1420px); }
+  .events { padding-block: min(7.81vw, 150px) min(6.35vw, 122px); }
+  .events h2 { font-size: min(4.583vw, 88px); line-height: 1.36; }
+  .eventsIntro { margin-top: min(1.04vw, 20px); }
+  .events .newsGrid { max-width: none; grid-template-columns: repeat(3, minmax(0, 400px)); justify-content: space-between; gap: min(4.167vw, 80px); margin-block: min(6.2vw, 119px) min(5.73vw, 110px); }
+  .events .newsGrid a { rotate: 3deg; }
+  .events .newsGrid > :last-child a { rotate: -5deg; translate: 0 max(-1.5vw, -29px); }
+  .eventCaption { gap: 10px; padding: min(1.46vw, 28px) min(1.25vw, 24px); }
+  .eventCaption time { color: var(--neutral-4); }
+  .events .newsGrid h3 { padding: 0; }
+
+  .storeCta { min-height: min(59.9vw, 1150px); align-content: start; padding-block: min(7.81vw, 150px) min(5.2vw, 100px); gap: 0; }
+  .storeQuote { font-size: min(8.854vw, 170px); font-weight: 300; line-height: .88; }
+  .storeCta h2 { max-width: 11.8em; font-size: min(5.417vw, 104px); line-height: 1.0885; }
+  .storeCta h2 + a { margin-top: min(4.69vw, 90px); }
+  .storeArt { position: absolute; top: min(32.45vw, 623px); left: 42.6%; width: min(48.5vw, 932px); aspect-ratio: auto; padding: 0; align-items: start; }
+  .storeArt picture { width: 28%; margin-top: 8.8%; rotate: -7deg; }
+  .storeArt picture:nth-child(2) { width: 32%; margin-top: 1.3%; rotate: 5deg; }
+  .storeArt picture:last-child { margin-top: 9.7%; rotate: -6deg; }
+  .storeArt img { aspect-ratio: 13 / 17; border-radius: 6px; box-shadow: 0 20px 50px rgb(12 17 14 / 18%); }
+  .storeArt picture:nth-child(2) img { aspect-ratio: 15 / 19; }
+  .storeTop { position: absolute; bottom: min(.834vw, 16px); justify-self: center; display: grid; place-items: center; width: clamp(44px, 2.92vw, 56px); aspect-ratio: 1; border: 1px solid var(--primary); border-radius: 50%; }
+  .storeTop::after { rotate: -90deg; }
 
   .products { width: min(74vw, 1420px); padding-block: min(8.33vw, 160px) min(7.19vw, 138px); }
   .products > .kicker, .productCopy p { display: none; }

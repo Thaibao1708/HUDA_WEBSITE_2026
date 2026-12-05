@@ -7,7 +7,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ProductLink } from "./san-pham/product-ui";
 import { products } from "./san-pham/products";
-import { news, newsHref } from "./tin-tuc/news";
+import { displayDate, news, newsHref } from "./tin-tuc/news";
 import styles from "./page.module.css";
 
 const featured: Partial<Record<string, [string, string, string?]>> = {
@@ -17,10 +17,29 @@ const featured: Partial<Record<string, [string, string, string?]>> = {
 };
 
 const newsArtwork: Partial<Record<string, string>> = { "beach-water": "beach", "ice-blast": "ice", festival: "fest" };
+const eventImages: Partial<Record<string, string>> = { "beach-water": "beach", football: "football", festival: "festival" };
+
+function HomeNewsCards({ events = false }: { events?: boolean }) {
+  return <div className={styles.newsGrid}>{news.map(({ slug, cardTitle, image, date }) => {
+    const artwork = (events ? eventImages : newsArtwork)[image];
+    if (!artwork) return null;
+    return <Reveal key={slug}><article><Link href={newsHref(slug)}>
+      <picture>
+        <source media="(min-width: 1024px)" srcSet={events ? `/images/home-event-${artwork}-desktop.webp` : `/images/home-news-desktop-${artwork}.webp`} />
+        <Image src={events ? `/images/home-event-${artwork}-mobile.webp` : `/images/home-news-mobile-${artwork}.webp`} alt="" width={800} height={550} />
+      </picture>
+      {events && image === "beach-water" && <span className={styles.eventTag}>Sự kiện</span>}
+      {events ? <div className={styles.eventCaption}>
+        <time dateTime={date}>{displayDate(date)}</time>
+        <h3>{cardTitle}</h3>
+      </div> : <h3>{cardTitle}</h3>}
+    </Link></article></Reveal>;
+  })}</div>;
+}
 
 export default function Home() {
   return <main>
-    <section className={styles.hero} aria-labelledby="home-title">
+    <section id="home-top" className={styles.hero} aria-labelledby="home-title" tabIndex={-1}>
       <SiteHeader />
       <h1 id="home-title" tabIndex={-1}>Đậm tình<br />miền Trung</h1>
       <div className={styles.heroActions}><Link className={styles.button} href="#about-heading">Khám phá HUDA</Link><Link className={styles.buttonLight} href="#story-heading">Xem câu chuyện</Link></div>
@@ -69,21 +88,27 @@ export default function Home() {
     <section className={styles.news} aria-labelledby="news-heading">
       <h2 id="news-heading">Tin tức &amp; hoạt động</h2>
       <Link className={`${styles.buttonLight} ${styles.newsActionWide}`} href="/tin-tuc/">Xem tất cả tin tức <span aria-hidden="true">→</span></Link>
-      <div className={styles.newsGrid}>{news.map(({ slug, cardTitle, image }) => {
-        const artwork = newsArtwork[image];
-        if (!artwork) return null;
-        return <Reveal key={slug}><article><Link href={newsHref(slug)}>
-          <picture>
-            <source media="(min-width: 1024px)" srcSet={`/images/home-news-desktop-${artwork}.webp`} />
-            <Image src={`/images/home-news-mobile-${artwork}.webp`} alt="" width={800} height={550} />
-          </picture>
-          <h3>{cardTitle}</h3>
-        </Link></article></Reveal>;
-      })}</div>
+      <HomeNewsCards />
       <Link className={`${styles.buttonLight} ${styles.newsActionCompact}`} href="/tin-tuc/">Xem tất cả tin tức <span aria-hidden="true">→</span></Link>
     </section>
 
-    <Reveal><section className={styles.storeCta} aria-labelledby="store-heading"><div><p className={styles.kicker}>HUDA GẦN BẠN</p><h2 id="store-heading">Tìm điểm bán gần bạn</h2><p>Tìm điểm bán HUDA chính thức ở gần bạn trên toàn quốc.</p><Link className={styles.buttonLight} href="/tim-diem-ban">Tìm điểm bán <span>↗</span></Link></div><div className={styles.storeArt}><Image src="/images/store-lantern.webp" alt="" width={399} height={434} /><Image src="/images/store-coast.webp" alt="" width={431} height={502} /><Image src="/images/home-rice.webp" alt="" width={260} height={340} /></div></section></Reveal>
+    <section className={styles.events} aria-labelledby="events-heading">
+      <h2 id="events-heading">Chương trình &amp; sự kiện</h2>
+      <p className={styles.eventsIntro}>Những sự kiện nổi bật của thương hiệu HUDA.</p>
+      <HomeNewsCards events />
+      <p className={styles.eventsNote}>Nội dung dành cho người từ đủ 18 tuổi trở lên. Vui lòng uống có trách nhiệm.</p>
+    </section>
+
+    <Reveal><section className={styles.storeCta} aria-labelledby="store-heading">
+      <span aria-hidden="true" className={styles.storeQuote}>“</span>
+      <h2 id="store-heading">Tìm điểm bán HUDA chính thức ở gần bạn trên toàn quốc.</h2>
+      <Link className={styles.button} href="/tim-diem-ban/">Tìm điểm bán <span aria-hidden="true" /></Link>
+      <div className={styles.storeArt}>{["coop", "lotte", "go"].map((store) => <picture key={store}>
+        <source media="(min-width: 1024px)" srcSet={`/images/home-store-${store}-desktop.webp`} />
+        <Image src={`/images/home-store-${store}-mobile.webp`} alt="" width={200} height={280} />
+      </picture>)}</div>
+      <a className={styles.storeTop} href="#home-top" aria-label="Về đầu trang" />
+    </section></Reveal>
     <SiteFooter />
   </main>;
 }

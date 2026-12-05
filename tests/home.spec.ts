@@ -97,7 +97,7 @@ test("age decisions still work when browser storage is blocked", async ({ page }
 test("home exposes Figma sections and accessible video controls", async ({ page }) => {
   await page.getByRole("button", { name: adult }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Đậm tình miền Trung" })).toBeVisible();
-  for (const heading of ["Về HUDA", "Dấu mốc", "Câu chuyện", "Sản phẩm nổi bật", "Tin tức & hoạt động", "Tìm điểm bán gần bạn"]) {
+  for (const heading of ["Về HUDA", "Dấu mốc", "Câu chuyện", "Sản phẩm nổi bật", "Tin tức & hoạt động", "Chương trình & sự kiện", "Tìm điểm bán HUDA chính thức ở gần bạn trên toàn quốc."]) {
     await expect(page.getByRole("heading", { name: heading })).toBeVisible();
   }
 
@@ -141,6 +141,38 @@ test("home news keeps Figma gutters on mobile and puts its action above the desk
   expect((await action.boundingBox())!.y).toBeLessThan((await cards.first().boundingBox())!.y);
   await cards.first().getByRole("link").click();
   await expect(page).toHaveURL(/\/tin-tuc\/huda-beach-water-fest-2026\/$/);
+});
+
+test("home events and store CTA follow the mobile and desktop layouts", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: adult }).click();
+  const events = page.getByRole("region", { name: "Chương trình & sự kiện" });
+  const cards = events.getByRole("link");
+  await expect(cards).toHaveCount(3);
+  await expect(events.locator("time")).toHaveCount(3);
+  await expect(cards.nth(1)).toHaveAttribute("href", "/tin-tuc/huda-bong-da-bien/");
+  await expect(events).toContainText("Vui lòng uống có trách nhiệm.");
+  const store = page.getByRole("region", { name: "Tìm điểm bán HUDA chính thức ở gần bạn trên toàn quốc." });
+  const action = store.getByRole("link", { name: "Tìm điểm bán", exact: true });
+  const photos = store.locator("picture img");
+  await expect(photos).toHaveCount(3);
+  expect((await cards.nth(1).boundingBox())!.y).toBeGreaterThan((await cards.first().boundingBox())!.y + 300);
+  const button = (await action.boundingBox())!;
+  expect(button.x).toBeCloseTo(24);
+  expect((await photos.nth(1).boundingBox())!.y).toBeGreaterThan(button.y + button.height);
+  expect((await photos.nth(1).boundingBox())!.y).toBeLessThan((await photos.first().boundingBox())!.y);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  expect((await cards.last().boundingBox())!.x).toBeGreaterThan((await cards.first().boundingBox())!.x + 800);
+  expect((await photos.first().boundingBox())!.x).toBeGreaterThan((await action.boundingBox())!.x + 500);
+  const top = store.getByRole("link", { name: "Về đầu trang" });
+  await top.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator(":target")).toBeFocused();
+  await action.click();
+  await expect(page).toHaveURL(/\/tim-diem-ban\/$/);
 });
 
 test("reduced motion prevents autoplay but allows manual playback", async ({ page }) => {
