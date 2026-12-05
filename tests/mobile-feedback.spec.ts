@@ -43,7 +43,7 @@ test("mobile feedback preserves readable milestones, home artwork, product order
     const title = (await product.getByRole("heading").boundingBox())!;
     const specs = (await product.getByText(/vol/).boundingBox())!;
     const image = (await product.getByRole("img").boundingBox())!;
-    const copy = (await product.locator("p").filter({ hasNotText: /vol/ }).boundingBox())!;
+    const copy = (await product.locator("p").filter({ visible: true, hasNotText: /vol/ }).boundingBox())!;
     const action = (await product.getByRole("link", { name: /Xem chi tiết/ }).boundingBox())!;
     expect.soft(image.height).toBeCloseTo(404);
     expect.soft(title.y + title.height).toBeLessThanOrEqual(specs.y);
