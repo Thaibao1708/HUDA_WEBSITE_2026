@@ -2,6 +2,7 @@
 .heroMedia { position: absolute; inset: 0; }
 .heroOverlay { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgb(6 28 20 / 35%), transparent 45%, rgb(6 28 20 / 70%)); }
 .hero h1 { position: absolute; z-index: 2; bottom: 24px; left: 24px; margin: 0; font-size: clamp(100px, 9.9vw, 190px); font-weight: 400; line-height: 1.02; letter-spacing: -.045em; }
+.heroAccent { color: var(--primary); }
 .kicker { margin: 0 0 24px; color: var(--neutral-3); font-size: 13px; font-weight: 500; }
 .intro, .milestones, .products, .news { width: min(1440px, calc(100% - 80px)); margin: auto; padding: 120px 0; }
 .intro { display: grid; grid-template-columns: 1.2fr .8fr; gap: 120px; }

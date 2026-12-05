@@ -46,7 +46,7 @@ export function HeroVideo() {
   };
 
   return <>
-    <video ref={video} data-testid="hero-video" className={styles.video} src="/video/home-hero.mp4" muted loop playsInline poster="/images/home-hero-mobile.webp" onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => { setPlaying(false); setUnavailable(true); }} />
+    <video ref={video} data-testid="hero-video" className={styles.video} src="/video/home-hero-update.mp4" muted loop playsInline poster="/images/home-hero-mobile.webp" onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => { setPlaying(false); setUnavailable(true); }} />
     <div className={styles.controls} aria-label="Điều khiển video">
       {unavailable ? <span role="status">Không thể phát video</span> : <>
         <button type="button" aria-label={playing ? "Tạm dừng video" : "Phát video"} onClick={togglePlaying}>{playing ? "Ⅱ" : "▶"}</button>
