@@ -34,7 +34,7 @@ export default function ProductList() {
       <section className={`${styles.container} ${styles.storeCta}`} aria-labelledby="catalog-store-title">
         <span className={styles.quote} aria-hidden="true">“</span>
         <h2 id="catalog-store-title">Tìm điểm bán HUDA chính thức ở gần bạn trên toàn quốc.</h2>
-        <ProductLink href="/tim-diem-ban/" label="Tìm điểm bán" />
+        <ProductLink href="/tim-diem-ban/" label="Tìm điểm bán" variant="store" />
         <div className={styles.storeArt} aria-hidden="true">
           {['lantern', 'boats', 'rice'].map((photo) => <Image key={photo} src={`/images/catalog/${photo}.webp`} alt="" width={320} height={400} />)}
         </div>

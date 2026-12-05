@@ -24,8 +24,8 @@ export function ProductImage({ product, detail = false }: { product: Product; de
   </picture>;
 }
 
-export function ProductLink({ href, label, name, variant = "primary" }: { href: string; label: string; name?: string; variant?: "primary" | "outline" | "text" }) {
-  return <Link href={href} className={`${styles.action} ${styles[variant]}`} aria-label={name ? `${label}: ${name}` : undefined}>
-    {label}<span aria-hidden="true"><Image src="/images/arrow.svg" alt="" width={18} height={18} /></span>
+export function ProductLink({ href, label, name, variant = "primary" }: { href: string; label: string; name?: string; variant?: "primary" | "outline" | "store" }) {
+  return <Link href={href} className={`${styles.action} huda-button${variant === "primary" ? "" : ` huda-button--${variant}`}`} aria-label={name ? `${label}: ${name}` : undefined}>
+    {label}<span className="huda-arrow" aria-hidden="true" />
   </Link>;
 }

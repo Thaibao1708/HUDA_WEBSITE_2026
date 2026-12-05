@@ -34,7 +34,7 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
         <div className={styles.detailCopy}>
           <h1 tabIndex={-1}>{product.name}</h1>
           <ProductChips product={product} />
-          <ProductLink href="/tim-diem-ban/" label="Tìm điểm bán" />
+          <ProductLink href="/tim-diem-ban/" label="Tìm điểm bán" variant="store" />
           <section className={styles.description}>
             <h2>Mô tả</h2>
             <p><span className={styles.wideCopy}>{product.detail}</span><span className={styles.compactCopy}>{product.compactDetail}</span></p>
@@ -52,7 +52,7 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
             <Image src={`/images/catalog/${item.slug}-mobile.webp`} width={240} height={760} alt={`Chai bia ${item.name}`} />
           </div>
           <h3>{item.name}</h3>
-          <div className={styles.relatedInfo}><ProductChips product={item} /><ProductLink href={`/san-pham/${item.slug}/`} label="Xem chi tiết" name={item.name} variant="text" /></div>
+          <div className={styles.relatedInfo}><ProductChips product={item} /><ProductLink href={`/san-pham/${item.slug}/`} label="Xem chi tiết" name={item.name} /></div>
         </article>)}</div>
         <ProductLink href="/san-pham/" label="Xem tất cả sản phẩm" variant="outline" />
       </section>

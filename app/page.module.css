@@ -14,8 +14,7 @@
 .intro h3 { color: var(--primary); }
 .introFoam { display: none; }
 .heroActions { display: none; }
-.button, .buttonLight { display: inline-flex; min-height: 50px; padding: 6px 6px 6px 24px; border-radius: 999px; align-items: center; gap: 15px; color: white; background: #146a3e; text-decoration: none; }
-.button span, .buttonLight span { display: grid; width: 38px; height: 38px; border-radius: 50%; color: var(--primary); background: white; place-items: center; }
+
 .milestones { border-top: 1px solid var(--neutral-4); }
 .timeline { display: grid; margin-top: 70px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 .timeline article { min-height: 300px; padding: 32px; border-radius: 28px; color: white; background: var(--primary); }
@@ -27,8 +26,7 @@
 .story > div { display: flex; padding: 100px 80px; flex-direction: column; justify-content: center; }
 .story h2 { margin: 0 0 40px; font-size: 88px; font-weight: 400; }
 .story > div > p:not(.kicker) { max-width: 600px; margin: 0 0 40px; font-size: 24px; line-height: 36px; }
-.buttonLight { align-self: flex-start; color: black; background: white; }
-.buttonLight span { color: white; background: var(--primary); }
+.storyAction { align-self: flex-start; }
 .productGrid, .newsGrid { display: grid; margin-top: 70px; grid-template-columns: repeat(3, 1fr); gap: 32px; }
 .productGrid { grid-template-columns: minmax(0, 1fr); margin-bottom: 48px; }
 .productGrid article { display: grid; grid-template: "info art" 1fr "copy art" 1fr / repeat(2, minmax(0, 1fr)); gap: 0 32px; align-items: center; min-height: 850px; padding: clamp(24px, 6vw, 110px); border-radius: 28px; background: #e9eee7; }
@@ -60,9 +58,7 @@
 .eventTag { display: none; }
 .storeCta { position: relative; display: grid; justify-items: start; gap: 24px; }
 .storeQuote { color: var(--primary); font-size: 56px; line-height: 1.15; }
-.storeCta .button { background: var(--primary); }
-.storeCta .button:hover { text-decoration: underline; }
-.storeCta .button span::after, .storeTop::after { content: ""; width: 18px; height: 18px; background: var(--primary); mask: url("/images/arrow.svg") center / contain no-repeat; }
+.storeTop::after { content: ""; width: 18px; height: 18px; background: var(--primary); mask: url("/images/arrow.svg") center / contain no-repeat; }
 .storeArt { display: flex; width: min(100%, 520px); justify-content: space-between; align-items: center; aspect-ratio: 342 / 230; padding-inline: 4px; }
 .storeArt picture { width: 29%; rotate: 6deg; }
 .storeArt picture:nth-child(2) { width: 34%; align-self: start; margin-top: 6%; rotate: -4deg; }
@@ -189,7 +185,7 @@
   .storeArt picture:last-child { margin-top: 9.7%; rotate: -6deg; }
   .storeArt img { aspect-ratio: 13 / 17; border-radius: 6px; box-shadow: 0 20px 50px rgb(12 17 14 / 18%); }
   .storeArt picture:nth-child(2) img { aspect-ratio: 15 / 19; }
-  .storeTop { position: absolute; bottom: min(.834vw, 16px); justify-self: center; display: grid; place-items: center; width: clamp(44px, 2.92vw, 56px); aspect-ratio: 1; border: 1px solid var(--primary); border-radius: 50%; }
+  .storeTop { position: absolute; bottom: min(.834vw, 16px); justify-self: center; display: grid; place-items: center; width: clamp(44px, 2.92vw, 56px); aspect-ratio: 1; border: 1px solid var(--primary); border-radius: 50%; color: var(--primary); }
   .storeTop::after { rotate: -90deg; }
 
   .products { width: min(74vw, 1420px); padding-block: min(8.33vw, 160px) min(7.19vw, 138px); }
@@ -218,7 +214,7 @@
   .introCopy { grid-area: copy; max-width: 493px; padding: 0; }
   .introCopy p, .timeline p { color: var(--neutral-2); font-size: clamp(14px, 1.042vw, 20px); font-weight: 300; line-height: 1.5; }
   .introCopy p { margin: 0 0 min(2vw, 38px); }
-  .introCopy .button { background: var(--primary); }
+
   .introArt { grid-area: art; align-items: start; justify-content: start; gap: 0; margin-inline-start: max(-1.55vw, -30px); padding-bottom: min(2.4vw, 46px); }
   .introArt picture { flex: none; overflow: hidden; border-radius: 6px; box-shadow: 0 20px 50px rgb(12 17 14 / 18%); }
   .introArt picture:first-child { width: min(15.625vw, 300px); aspect-ratio: 3 / 4; transform: rotate(-9deg); }

@@ -31,25 +31,7 @@
 .filters select:disabled { cursor: default; }
 .filters option { color: var(--black); background: var(--white); }
 .filters select:focus-visible, .hero h1:focus-visible { outline: 3px solid var(--secondary); outline-offset: 4px; }
-.button {
-  display: inline-flex;
-  align-items: center;
-  gap: 15px;
-  width: fit-content;
-  min-height: 50px;
-  padding: 6px 6px 6px 24px;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: var(--primary);
-  color: var(--white);
-  text-decoration: none;
-  cursor: pointer;
-}
-.button:hover { background: #00592c; }
-.light { background: var(--white); color: var(--black); }
-.light:hover { background: var(--secondary); }
-.arrow { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--white); }
-.light .arrow { background: var(--primary); }
+
 .heroArt { position: absolute; inset: 0; pointer-events: none; }
 .heroArt picture, .ctaArt picture { display: block; border-radius: 8px; box-shadow: 0 20px 50px rgb(12 17 14 / 18%); overflow: hidden; }
 .heroArt img, .ctaArt img { display: block; width: 100%; height: auto; }
@@ -60,8 +42,7 @@
 .container { width: min(calc(100% - 2 * clamp(40px, 12.5vw, 240px)), 1440px); margin-inline: auto; }
 .store { display: grid; grid-template-columns: 36% 33.4% auto; align-items: start; border-top: 1px solid var(--neutral-4); padding: 43px 0 68px; min-height: 230px; }
 .more { display: flex; justify-content: center; padding-top: 60px; border-top: 1px solid var(--neutral-4); }
-.placeholder:disabled { background: transparent; color: var(--neutral-3); border: 1px solid currentColor; padding-block: 5px; min-width: 238px; justify-content: space-between; cursor: default; }
-.placeholder .arrow { border: 1px solid var(--neutral-4); }
+
 .dataNote { display: none; }
 .store h2 { margin: 0 0 7px; max-width: 410px; font-weight: 300; font-size: clamp(30px, 2.5vw, 48px); line-height: 1.2; }
 .chip { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid #a5a5a5; border-radius: var(--radius-pill); color: var(--neutral-3); font-size: 13px; }
@@ -81,9 +62,8 @@
 .ctaArt picture:last-child { transform: translateY(28%) rotate(-6deg); }
 .cta { overflow: clip; }
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.pin, .closeIcon { border: 0; padding: 0; background: transparent; cursor: pointer; }
-.pin { justify-self: start; }
-.pin img, .closeIcon img { display: block; }
+.pin { justify-self: start; border: 0; border-radius: var(--radius-pill); padding: 0; color: var(--primary); background: transparent; }
+.pin img { display: block; }
 .pin span { display: none; }
 .dialog {
   width: min(1160px, calc(100% - 48px));
@@ -119,7 +99,7 @@
 .mapDetails dt { font-size: 13px; color: var(--neutral-3); }
 .mapDetails dd { margin: 0; font-size: 20px; }
 .mapActions { align-self: end; padding-bottom: 90px; }
-.closeBottom { display: none; }
+.mapActions .closeBottom { display: none; }
 
 @media (max-width: 1200px) {
   .heroArt picture:first-child { top: 18%; left: 72%; }
@@ -159,9 +139,7 @@
   .hero, .heroEmpty { min-height: 558px; margin: 0; padding: 120px var(--grid-margin) 20px; border-radius: 0; background: linear-gradient(var(--primary) 435px, var(--surface) 435px); }
   .filters { margin-top: 165px; padding: 23px; border: 1px solid var(--neutral-4); border-radius: var(--radius-2); color: var(--black); background: var(--white); }
   .filters select { appearance: auto; padding-inline: 16px 12px; border-color: var(--neutral-3); background-image: none; }
-  .filters .light { background: var(--primary); color: var(--white); }
-  .filters .light:hover { background: #00592c; }
-  .filters .arrow { border: 1px solid var(--white); }
+
   .dataNote { display: block; margin: 36px 0 34px; font-size: 13px; }
   .store { margin-bottom: 35px; }
 }
@@ -173,7 +151,7 @@
   .hero h1 br { display: none; }
   .filters { display: grid; gap: 20px; }
   .filters select { width: 100%; padding-inline: 24px 48px; background-position: right 24px center; font-size: 16px; }
-  .filters .button { font-size: 16px; }
+
   .heroArt { display: block; inset: auto 0 0; height: 240px; }
   .heroArt picture:first-child { width: min(44%, 170px); top: -9px; left: 41%; }
   .heroArt picture:last-child { width: min(44%, 170px); top: 98px; left: 3%; }
@@ -201,8 +179,5 @@
   .mapDetails { padding-block: 4px; gap: 4px 12px; }
   .mapActions { display: flex; flex-wrap: wrap; gap: 10px; }
   .mapActions > a { width: 162px; justify-content: space-between; }
-  .closeBottom { display: inline-flex; width: 127px; justify-content: space-between; padding-block: 5px; background: transparent; color: var(--black); border: 1px solid var(--neutral-3); }
-  .closeBottom:hover { background: var(--white); }
-  .closeBottom .arrow { border: 1px solid var(--neutral-4); }
-  .closeBottom .arrow img { filter: brightness(0); }
+  .mapActions .closeBottom { display: inline-flex; width: 127px; justify-content: space-between; }
 }

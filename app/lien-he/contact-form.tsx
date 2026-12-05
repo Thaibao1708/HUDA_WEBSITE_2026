@@ -73,7 +73,7 @@ export function ContactForm() {
         <label><input id="contact-consent" type="checkbox" required {...errorProps("consent")} /> Tôi đồng ý với Chính sách quyền riêng tư *</label>
         {errorText("consent")}
       </div>
-      <button className={styles.pill} ref={submit} type="submit">Gửi liên hệ <span aria-hidden="true"><Image src="/images/stores/arrow-green.svg" alt="" width={18} height={18} /></span></button>
+      <button className={`${styles.pill} huda-button`} ref={submit} type="submit">Gửi liên hệ <span className="huda-arrow" aria-hidden="true" /></button>
     </form>
     <dialog ref={dialog} className={styles.dialog} aria-labelledby="contact-result-title" aria-describedby="contact-result-note" onClose={() => submit.current?.focus()} onKeyDown={(event) => {
       if (event.key !== "Tab") return;
@@ -85,7 +85,7 @@ export function ContactForm() {
       const modal = event.currentTarget;
       modal.scrollTop = target === close.current ? 0 : modal.scrollHeight;
     }}>
-      <button className={styles.close} ref={close} type="button" aria-label="Đóng" onClick={() => dialog.current?.close()}>×</button>
+      <button className={`${styles.close} huda-close`} ref={close} type="button" aria-label="Đóng" onClick={() => dialog.current?.close()}>×</button>
       <picture className={styles.check}>
         <source media="(min-width: 1024px)" srcSet="/images/contact/check-desktop.svg" width={36} height={26} />
         <source media="(min-width: 768px)" srcSet="/images/contact/check-tablet.svg" width={35} height={28} />
@@ -95,7 +95,7 @@ export function ContactForm() {
       <p id="contact-result-note">{disclaimer}</p>
       {/* Plain navigation avoids speculative route requests when the popup opens. */}
       {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-      <a className={styles.pill} ref={home} href="/">Về trang chủ <span aria-hidden="true"><Image src="/images/stores/arrow-green.svg" alt="" width={18} height={18} /></span></a>
+      <a className={`${styles.pill} huda-button`} ref={home} href="/">Về trang chủ <span className="huda-arrow" aria-hidden="true" /></a>
     </dialog>
   </section>;
 }

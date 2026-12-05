@@ -24,18 +24,16 @@
   padding-top: 16px;
 }
 
-.header a {
+.header a:not(:global(.huda-button)) {
   color: inherit;
   text-decoration: none;
 }
 
-.desktopNav a,
-.utilities > a {
+.desktopNav a {
   transition: opacity 180ms ease, transform 180ms ease;
 }
 
-.desktopNav a:hover,
-.utilities > a:hover { opacity: .72; }
+.desktopNav a:hover { opacity: .72; }
 
 .utilities {
   display: flex;
@@ -54,41 +52,7 @@
   border-radius: var(--radius-pill);
 }
 
-.contact,
-.store {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  height: 50px;
-  padding: 6px 6px 6px 24px;
-  border: 1px solid var(--white);
-  border-radius: var(--radius-pill);
-}
-
-.contact span,
-.store span {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-}
-
-.store {
-  height: 44px;
-  border: 0;
-  color: var(--black) !important;
-  background: var(--surface);
-}
-
-.store span {
-  width: 32px;
-  height: 32px;
-  border: 0;
-  color: var(--white);
-  background: var(--primary);
-}
+.utilities .store { --button-circle-size: 32px; min-height: 44px; }
 
 .menuButton,
 .mobileMenu { display: none; }
@@ -107,8 +71,8 @@
   }
 
   .desktopNav,
-  .contact,
-  .store { display: none; }
+  .utilities .contact,
+  .utilities .store { display: none; }
 
   .utilities { gap: 10px; }
 
@@ -153,17 +117,6 @@
 
   .menuTop img { object-fit: cover; }
 
-  .menuTop button {
-    width: 44px;
-    height: 44px;
-    border: 1px solid rgba(255, 255, 255, .6);
-    border-radius: 50%;
-    color: inherit;
-    font: inherit;
-    font-size: 32px;
-    line-height: 1;
-    background: transparent;
-  }
 
   .mobileMenu nav { display: grid; }
 
@@ -184,8 +137,7 @@
   .catalog { position: relative; color: var(--black); }
   .catalog { padding-inline: 32px; }
   .catalog .store { display: flex; }
-  .catalog .store { color: var(--white) !important; background: var(--primary); }
-  .catalog .store span { color: var(--primary); background: var(--white); }
+  .catalog .store { border-color: #a5a5a5; }
   .catalog .search { border-color: #a5a5a5; }
   .catalog .search img { filter: brightness(0); }
 }
@@ -200,10 +152,10 @@
 
 .onLight .desktopNav [aria-current] { color: var(--primary); }
 .onLight .mobileMenu [aria-current] { font-weight: 600; }
-.onLight .contact, .onLight .search { border-color: #a5a5a5; }
+.onLight .contact, .onLight .search, .onLight .store { border-color: #a5a5a5; }
+.onLight .contact { --button-fg: var(--black); --button-contact-hover: #555; }
 .onLight .search img { filter: brightness(0); }
-.onLight .store { background: var(--primary); color: var(--white) !important; }
-.onLight .store span { background: var(--white); color: var(--primary); }
+
 .onLight :is(a, button):focus-visible { outline-color: var(--primary); }
 .onLight .mobileMenu :is(a, button):focus-visible { outline-color: var(--secondary); }
 
@@ -230,7 +182,7 @@
 .searchDialog::backdrop { background: #09140dc9; }
 body:has(.searchDialog[open]) { overflow: hidden; }
 .searchDialog .menuTop { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
-.searchDialog .menuTop button { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--white); color: var(--black); font-size: 32px; line-height: 1; }
+
 .searchDialog :is(a, button, input):focus-visible { outline-color: var(--secondary); }
 .overlayForm { display: flex; border-bottom: 1px solid #fff9; }
 .overlayForm input {
@@ -243,7 +195,7 @@ body:has(.searchDialog[open]) { overflow: hidden; }
   font-size: clamp(16px, 3vw, 44px);
 }
 .overlayForm input::placeholder { color: inherit; opacity: 1; }
-.overlayForm button { padding: 10px; border: 0; background: transparent; }
+.overlayForm button { min-width: 44px; min-height: 44px; padding: 10px; border: 0; border-radius: 50%; background: transparent; }
 .shortcuts { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 24px; }
 .shortcuts a { padding: 7px 16px; border: 1px solid currentColor; border-radius: var(--radius-pill); }
 .popular a {

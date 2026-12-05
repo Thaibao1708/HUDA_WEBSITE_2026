@@ -28,15 +28,7 @@
 .listCard .packshot { height: 459px; }
 .listCard .packshot img { rotate: -9deg; max-width: 75%; }
 .cardCopy p, .description p { margin-bottom: 32px; color: var(--neutral-2); font-size: var(--type-body-large); font-weight: 300; line-height: 1.5; }
-.action { display: inline-flex; align-items: center; justify-self: start; gap: 15px; min-height: 50px; padding: 5px 6px 5px 23px; border: 1px solid transparent; border-radius: var(--radius-pill); text-decoration: none; }
-.action span { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border: 1px solid transparent; border-radius: 50%; }
-.primary { background: var(--primary); color: var(--white); }
-.primary span { background: var(--white); }
-.action span img { filter: brightness(0); }
-.outline, .outline span { border-color: #a5a5a5; color: var(--black); }
-.text { gap: 8px; padding: 0; min-height: 44px; color: var(--primary); }
-.text span { width: 18px; height: 18px; }
-.action:hover { text-decoration: underline; }
+.action { justify-self: start; }
 .storeCta { display: grid; justify-items: start; padding-block: 120px 80px; }
 .quote { color: var(--primary); font-size: clamp(56px, 9vw, 170px); font-weight: 300; line-height: 1; }
 .storeCta h2 { max-width: 1250px; margin-bottom: clamp(24px, 4.9vw, 94px); font-size: clamp(40px, 5.42vw, 104px); }

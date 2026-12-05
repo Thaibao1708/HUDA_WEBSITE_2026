@@ -90,19 +90,19 @@ export function AgeGate({ children }: { children: ReactNode }) {
           <h2>Bạn đã đủ 18 tuổi chưa?</h2>
           <p>Website này có thông tin về sản phẩm bia và chỉ dành cho người từ đủ 18 tuổi trở lên. Vui lòng xác nhận độ tuổi để tiếp tục.</p>
           <div className={styles.actions}>
-            <button ref={adultButton} className={styles.primary} type="button" onClick={allow}>Tôi đủ 18 tuổi <span aria-hidden="true">↗</span></button>
-            <button className={styles.secondary} type="button" onClick={deny}>Tôi chưa đủ 18 tuổi <span>↗</span></button>
+            <button ref={adultButton} className="huda-button" type="button" onClick={allow}>Tôi đủ 18 tuổi</button>
+            <button className="huda-button huda-button--outline" type="button" onClick={deny}>Tôi chưa đủ 18 tuổi</button>
           </div>
         </> : state === "confirmed" ? <>
           <p className={styles.eyebrow}>XÁC NHẬN THÀNH CÔNG</p>
           <h2>Cảm ơn bạn!</h2>
           <p>Đang đưa bạn vào website...</p>
-          <button ref={continueButton} className={styles.primary} type="button" onClick={() => setState("allowed")}>Tự động chuyển tới Trang chủ</button>
+          <button ref={continueButton} className="huda-button" type="button" onClick={() => setState("allowed")}>Tự động chuyển tới Trang chủ <span className="huda-arrow" aria-hidden="true" /></button>
         </> : <>
           <p className={styles.eyebrow}>CHƯA THỂ TRUY CẬP</p>
           <h2>Rất tiếc, bạn chưa thể truy cập</h2>
           <p>Website này chỉ dành cho người từ đủ 18 tuổi trở lên, nên hiện tại bạn chưa thể xem nội dung.</p>
-          <a ref={exitLink} className={styles.secondary} href="https://www.google.com/">Rời khỏi website <span>↗</span></a>
+          <a ref={exitLink} className="huda-button huda-button--outline" href="https://www.google.com/">Rời khỏi website <span className="huda-arrow" aria-hidden="true" /></a>
           <small>Bạn có thể quay lại khi đủ 18 tuổi.</small>
         </>}
       </section>
