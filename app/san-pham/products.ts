@@ -8,6 +8,7 @@ type Product = {
   compactDescription: string;
   detail: string;
   compactDetail: string;
+  ingredients?: string;
 };
 
 export const products: readonly Product[] = [
@@ -27,7 +28,7 @@ export const products: readonly Product[] = [
     name: "HUDA Gold",
     volume: "330 ml",
     alcohol: "4,7% vol",
-    packaging: "Chai",
+    packaging: "Chai · Lon",
     description: "Huda Gold nổi bật với hương đại mạch dịu thơm, sắc vàng óng và vị bia êm mượt. Hương vị hài hòa kết hợp cùng những món ăn đậm đà miền Trung, mang đến điểm nhấn tinh tế cho bữa tiệc và những dịp gặp gỡ thân tình.",
     compactDescription: "Dòng bia pilsner nấu và đóng chai tại Huế, dùng hoa bia đặc biệt cho hương vị riêng, hợp với các món đậm vị, cay.",
     detail: "Huda Gold là dòng bia cao cấp của Huda, được nấu với loại đại mạch Pilsner tinh chọn cùng các hoa bia quý hiếm.",
@@ -43,6 +44,18 @@ export const products: readonly Product[] = [
     compactDescription: "Mang đến trải nghiệm bia Lager êm dịu với vị đắng nhẹ, kết hợp hương chanh miền Trung thơm mát.",
     detail: "Êm mượt, sảng khoái, hậu vị dịu nhẹ.",
     compactDetail: "Huda Ice Twist là dòng bia sảng khoái, dịu nhẹ và dễ uống, ngày càng được giới trẻ ưa chuộng trong những buổi gặp gỡ và tiệc vui cùng bạn bè. Mang tinh thần “Cho cuộc vui nối dài”, Huda Ice Twist như một con sóng niềm vui, góp phần làm cho hàng triệu khoảnh khắc sum họp trở nên sôi động và ý nghĩa hơn.",
+  },
+  {
+    slug: "huda-ice-blast",
+    name: "HUDA Ice Blast",
+    volume: "330 ml (lon)",
+    alcohol: "4,7% vol",
+    packaging: "Lon",
+    description: "Huda Ice Blast – Bia được ủ ở −1°C, mang đến vị sảng khoái đặc trưng.",
+    compactDescription: "Bia được ủ ở −1°C, mang đến vị sảng khoái đặc trưng.",
+    detail: "Huda Ice Blast – Bia được ủ ở −1°C, mang đến vị sảng khoái đặc trưng.",
+    compactDetail: "Huda Ice Blast – Bia được ủ ở −1°C, mang đến vị sảng khoái đặc trưng.",
+    ingredients: "Xem trên bao bì",
   },
 ];
 
