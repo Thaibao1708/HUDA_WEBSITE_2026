@@ -1,7 +1,7 @@
-import { products } from "../san-pham/products";
-import { articleCopy } from "../tin-tuc/[slug]/article-copy";
-import { news, newsHref, newsImage } from "../tin-tuc/news";
-import { aboutCopy, aboutMilestones } from "../ve-huda/about-copy";
+import { products } from "@/content/products";
+import { articleCopy } from "@/content/news-articles";
+import { news, newsHref, newsImage } from "@/content/news";
+import { aboutCopy, aboutMilestones } from "@/content/about";
 import { normalizeSearch } from "./normalize";
 
 type Result = {

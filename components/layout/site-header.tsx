@@ -3,13 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { mainNavigation } from "@/content/navigation";
 import styles from "./site-header.module.css";
-
-const navigation = [
-  ["Về HUDA", "/ve-huda"],
-  ["Sản phẩm", "/san-pham"],
-  ["Tin tức & hoạt động", "/tin-tuc"],
-] as const;
 
 export function SiteHeader({
   onLight = false,
@@ -67,7 +62,7 @@ export function SiteHeader({
       </Link>
 
       <nav className={styles.desktopNav} aria-label="Điều hướng chính">
-        {navigation.map(([label, href]) => (
+        {mainNavigation.map(([label, href]) => (
           <Link key={href} href={href} aria-current={activeSection === href ? "true" : undefined}>
             {label}
           </Link>
@@ -131,7 +126,7 @@ export function SiteHeader({
             </button>
           </div>
           <nav aria-label="Điều hướng mobile">
-            {navigation.map(([label, href]) => (
+            {mainNavigation.map(([label, href]) => (
               <Link
                 key={href}
                 href={href}

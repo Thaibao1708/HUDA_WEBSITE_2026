@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { AgeGate } from "@/components/age-gate";
+import { AgeGate } from "@/components/layout/age-gate";
 import "./globals.css";
 
 export const metadata: Metadata = {

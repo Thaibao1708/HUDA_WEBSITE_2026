@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { AGE_GATE_DURATION_MS, isAdultDecisionValid } from "../components/age-gate-state";
+import { AGE_GATE_DURATION_MS, isAdultDecisionValid } from "../components/layout/age-gate-state";
 
 test("adult decision is valid through exactly 30 days and invalid after", () => {
   const now = 1_000;

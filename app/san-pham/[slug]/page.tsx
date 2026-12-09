@@ -1,9 +1,9 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
 import { ProductBreadcrumb, ProductChips, ProductImage, ProductLink } from "../product-ui";
-import { products } from "../products";
+import { products } from "@/content/products";
 import styles from "../products.module.css";
 
 export const dynamicParams = false;

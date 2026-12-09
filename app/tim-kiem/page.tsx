@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
 import { SearchResults } from "./search-results";
 import styles from "./search.module.css";
 

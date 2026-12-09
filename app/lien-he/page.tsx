@@ -1,28 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
+import { contacts } from "@/content/contact";
 import { ContactForm } from "./contact-form";
 import styles from "./contact.module.css";
-
-const contacts = [
-  ["Điện thoại trụ sở Huế", "(+84) 234 3850164", "tel:+842343850164"],
-  ["Địa chỉ", "Tầng 8, Tòa nhà BIDV, 41 Hùng Vương, phường Phú Hội, TP. Huế"],
-  ["Hotline chăm sóc khách hàng", "+84 932 579579", "tel:+84932579579"],
-  [
-    "Văn phòng Hà Nội",
-    "167 Minh Khai, phường Minh Khai, quận Hai Bà Trưng, Hà Nội",
-    "tel:+842438631871",
-    "(+84) 24 38631871",
-  ],
-  [
-    "Văn phòng TP.HCM",
-    "Tầng 10, Central Point, 106 Nguyễn Văn Trỗi, phường 8, quận Phú Nhuận, TP.HCM",
-    "tel:+842838451748",
-    "(+84) 28 3845 1748",
-  ],
-  ["Email", "hudasp@gmail.com", "mailto:hudasp@gmail.com"],
-] as const;
 
 export default function ContactPage() {
   return (

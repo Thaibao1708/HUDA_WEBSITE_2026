@@ -3,51 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { cities, stores, storesEmptyCopy, type Store } from "@/content/stores";
 import styles from "./stores.module.css";
-
-const cities = ["Toàn quốc", "Thành phố Đà Nẵng", "Tỉnh Quảng Trị", "Cà Mau"] as const;
-type Store = {
-  name: string;
-  city: (typeof cities)[number];
-  district?: string;
-  address: string;
-  hours: string;
-  phone: string;
-};
-const stores: Store[] = [
-  {
-    name: "WinMart & WinMart+",
-    city: "Toàn quốc",
-    address: "Hệ thống siêu thị và cửa hàng WinMart trên toàn quốc.",
-    hours: "08:00 – 21:00",
-    phone: "0247 106 6866",
-  },
-  {
-    name: "Nhà phân phối Hoa Dung",
-    city: "Thành phố Đà Nẵng",
-    district: "Hải Châu",
-    address: "147 đường 3 Tháng 2, Hải Châu, TP. Đà Nẵng.",
-    hours: "Liên hệ đại lý",
-    phone: "0236 3820 935",
-  },
-  {
-    name: "Nhà phân phối Nam Hưng",
-    city: "Tỉnh Quảng Trị",
-    district: "Phường Nam Đông Hà",
-    address: "219 Lê Duẩn, Phường Nam Đông Hà, tỉnh Quảng Trị",
-    hours: "Liên hệ đại lý",
-    phone: "0233 3852 735",
-  },
-  {
-    name: "Co.opmart",
-    city: "Toàn quốc",
-    address: "Hệ thống siêu thị Co.opmart thuộc Saigon Co.op.",
-    hours: "07:00 – 22:00",
-    phone: "1900 5555 68",
-  },
-];
-const emptyCopy =
-  "Hiện chưa có thông tin điểm bán xác thực cho khu vực bạn chọn. Bạn có thể thử khu vực khác hoặc liên hệ với HUDA.";
 
 function Artwork({ group }: { group: "hero" | "empty" | "cta" }) {
   return (
@@ -247,7 +204,7 @@ export function StoreLocator() {
       {empty ? (
         <section className={`${styles.container} ${styles.empty}`} aria-labelledby="empty-title">
           <h2 id="empty-title">Chưa có điểm bán trong khu vực này</h2>
-          <p>{emptyCopy}</p>
+          <p>{storesEmptyCopy}</p>
           <Link className="huda-button" href="/lien-he/">
             Liên hệ với HUDA <span className="huda-arrow" aria-hidden="true" />
           </Link>

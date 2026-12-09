@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { displayDate, news, newsHref, newsImage, type NewsSlug } from "../news";
+import { displayDate, news, newsHref, newsImage, type NewsSlug } from "@/content/news";
 import styles from "../news.module.css";
-import { aboutHuda, articleCopy } from "./article-copy";
+import { aboutHuda, articleCopy } from "@/content/news-articles";
 
 const relatedCards = [
   {

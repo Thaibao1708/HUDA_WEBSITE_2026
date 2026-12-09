@@ -1,44 +1,26 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { HeroVideo } from "@/components/hero-video";
-import { Reveal } from "@/components/reveal";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
+import { HeroVideo } from "@/components/ui/hero-video";
+import { Reveal } from "@/components/ui/reveal";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
 import { ProductLink } from "./san-pham/product-ui";
-import { products } from "./san-pham/products";
-import { displayDate, news, newsHref } from "./tin-tuc/news";
+import { products } from "@/content/products";
+import { displayDate, news, newsHref } from "@/content/news";
+import {
+  homeEventImages,
+  homeFeaturedProducts,
+  homeMilestones,
+  homeNewsImages,
+} from "@/content/home";
 import styles from "./page.module.css";
-
-const featured: Partial<Record<string, [string, string, string?]>> = {
-  "huda-original": [
-    "original",
-    "Một thương hiệu bia đậm tình miền Trung. Chất lượng hảo hạng cũng là cơ sở để Huda nhận được nhiều huy chương và giải thưởng quốc tế.",
-    "Trong gần 30 năm qua, Huda giúp mọi người cảm thấy tự hào là một phần của miền Trung. Gần 30 năm chân thành gắn kết với người tiêu dùng bằng uy tín và chất lượng. Một thương hiệu bia đậm tình miền Trung.",
-  ],
-  "huda-gold": [
-    "gold",
-    "Huda Gold là dòng bia cao cấp của Huda, được nấu với loại đại mạch Pilsner tinh chọn cùng các hoa bia quý hiếm.",
-  ],
-  "huda-ice-twist": ["ice", "Huda Ice Twist – Bia sảng khoái cho cuộc vui nối dài"],
-};
-
-const newsArtwork: Partial<Record<string, string>> = {
-  "beach-water": "beach",
-  "ice-blast": "ice",
-  festival: "fest",
-};
-const eventImages: Partial<Record<string, string>> = {
-  "beach-water": "beach",
-  football: "football",
-  festival: "festival",
-};
 
 function HomeNewsCards({ events = false }: { events?: boolean }) {
   return (
     <div className={styles.newsGrid}>
       {news.map(({ slug, cardTitle, image, date }) => {
-        const artwork = (events ? eventImages : newsArtwork)[image];
+        const artwork = (events ? homeEventImages : homeNewsImages)[image];
         if (!artwork) return null;
         return (
           <Reveal key={slug}>
@@ -160,17 +142,7 @@ export default function Home() {
         <p className={styles.kicker}>HÀNH TRÌNH</p>
         <h2 id="milestone-heading">Dấu mốc</h2>
         <div className={styles.timeline}>
-          {[
-            ["1990", "Thương hiệu HUDA ra đời tại Huế, gắn với vùng đất miền Trung."],
-            [
-              "1994",
-              "Carlsberg trở thành cổ đông của công ty sở hữu thương hiệu, mở đường cho giai đoạn phát triển mới.",
-            ],
-            [
-              "2018",
-              "Ra mắt HUDA Ice Blast tại Lễ hội Bia Quốc tế, trong khuôn khổ Festival Huế 2018.",
-            ],
-          ].map(([year, copy]) => (
+          {homeMilestones.map(([year, copy]) => (
             <Reveal key={year}>
               <article>
                 <strong>{year}</strong>
@@ -216,7 +188,7 @@ export default function Home() {
         <h2 id="products-heading">Sản phẩm nổi bật</h2>
         <div className={styles.productGrid}>
           {products.map(({ slug, name, alcohol, volume, packaging, compactDetail }) => {
-            const entry = featured[slug];
+            const entry = homeFeaturedProducts[slug];
             if (!entry) return null;
             const [image, summary, mobileCopy] = entry;
             return (

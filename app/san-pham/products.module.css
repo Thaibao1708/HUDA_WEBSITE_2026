@@ -372,13 +372,6 @@
   align-items: center;
   gap: 8px;
 }
-.notFound {
-  padding: 96px 24px;
-  text-align: center;
-}
-.notFound p {
-  margin-block: 16px 24px;
-}
 @media (width < 1024px) {
   .container {
     width: auto;

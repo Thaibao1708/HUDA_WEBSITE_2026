@@ -1,4 +1,4 @@
-import type { NewsSlug } from "../news";
+import type { NewsSlug } from "./news";
 
 export const aboutHuda = [
   "Ra đời năm 1990 tại cố đô Huế, HUDA đón Carlsberg trở thành cổ đông từ năm 1994 trước khi tập đoàn sở hữu toàn bộ cổ phần vào năm 2011. Tháng 8/2025, nhà máy bia Phú Bài (Huế) được mở rộng và khánh thành với tổng vốn đầu tư gần 90 triệu USD, trở thành nhà máy bia lớn nhất của Carlsberg tại châu Á. Năm 2024, HUDA đạt giải Vàng Monde Selection về chất lượng.",

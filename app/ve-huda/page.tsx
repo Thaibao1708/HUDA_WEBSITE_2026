@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Reveal } from "@/components/reveal";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
-import { aboutCopy, aboutMilestones } from "./about-copy";
+import { Reveal } from "@/components/ui/reveal";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
+import { aboutCopy, aboutMilestones } from "@/content/about";
 import styles from "./page.module.css";
 
 const stories = [

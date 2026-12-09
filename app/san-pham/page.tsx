@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Reveal } from "@/components/reveal";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
+import { Reveal } from "@/components/ui/reveal";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
 import { MoreProducts } from "./more-products";
 import { ProductBreadcrumb, ProductChips, ProductImage, ProductLink } from "./product-ui";
-import { products, type Product } from "./products";
+import { products, type Product } from "@/content/products";
 import styles from "./products.module.css";
 
 function ProductCard({ product, format }: { product: Product; format?: "Chai" | "Lon" }) {

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { displayDate, news, newsHref, newsImage, type NewsArticle } from "./news";
+import { displayDate, news, newsHref, newsImage, type NewsArticle } from "@/content/news";
 import styles from "./news.module.css";
 
 const filters = ["Tất cả", "Sự kiện", "Cộng đồng", "Tin mới"] as const;
