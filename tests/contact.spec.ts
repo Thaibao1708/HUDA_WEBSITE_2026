@@ -8,7 +8,10 @@ test("contact demo validates every field and never transmits submissions", async
   await page.getByRole("button", { name: "Tôi đủ 18 tuổi" }).click();
   const main = page.getByRole("main");
   await expect(main.getByRole("heading", { level: 1, name: "Liên hệ với HUDA" })).toBeFocused();
-  await expect(main.getByRole("link", { name: "hudasp@gmail.com" })).toHaveAttribute("href", "mailto:hudasp@gmail.com");
+  await expect(main.getByRole("link", { name: "hudasp@gmail.com" })).toHaveAttribute(
+    "href",
+    "mailto:hudasp@gmail.com",
+  );
   await expect(main.getByText(demo, { exact: true }).filter({ visible: true })).toBeVisible();
   const name = main.getByRole("textbox", { name: "Họ và tên *" });
   const phone = main.getByRole("textbox", { name: "Số điện thoại *" });
@@ -19,7 +22,13 @@ test("contact demo validates every field and never transmits submissions", async
   await name.fill("   ");
   await email.fill("invalid");
   await submit.press("Enter");
-  for (const [control, error] of [[name, "Vui lòng nhập họ và tên"], [phone, "Vui lòng nhập số điện thoại"], [email, "Email chưa đúng định dạng"], [message, "Vui lòng nhập nội dung"], [consent, "Bạn cần đồng ý để hoàn tất demo"]] as const) {
+  for (const [control, error] of [
+    [name, "Vui lòng nhập họ và tên"],
+    [phone, "Vui lòng nhập số điện thoại"],
+    [email, "Email chưa đúng định dạng"],
+    [message, "Vui lòng nhập nội dung"],
+    [consent, "Bạn cần đồng ý để hoàn tất demo"],
+  ] as const) {
     await expect(control).toHaveAttribute("aria-invalid", "true");
     await expect(control).toHaveAccessibleDescription(error);
   }
@@ -38,16 +47,33 @@ test("contact demo validates every field and never transmits submissions", async
   await expect(message).toHaveValue("Tôi muốn góp ý.");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await consent.press("Space");
-  const before = await page.evaluate(() => [JSON.stringify(localStorage), JSON.stringify(sessionStorage), document.cookie]);
-  const linkTargets = new Set(await page.locator('a[href^="/"]').evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href)));
+  const before = await page.evaluate(() => [
+    JSON.stringify(localStorage),
+    JSON.stringify(sessionStorage),
+    document.cookie,
+  ]);
+  const linkTargets = new Set(
+    await page
+      .locator('a[href^="/"]')
+      .evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href)),
+  );
   const sent: string[] = [];
   page.on("request", (request) => {
     // Ignore only same-origin framework link prefetches, never navigation or submission payloads.
     const url = new URL(request.url());
-    if (url.origin === new URL(page.url()).origin && !request.postData() && !request.isNavigationRequest()) {
+    if (
+      url.origin === new URL(page.url()).origin &&
+      !request.postData() &&
+      !request.isNavigationRequest()
+    ) {
       if (request.method() === "HEAD" && linkTargets.has(url.href)) return;
-      if (request.method() === "GET" && request.headers()["next-router-prefetch"] === "1" &&
-          /\/__next\.[\w.-]+\.txt$/.test(url.pathname) && [...url.searchParams.keys()].join() === "_rsc") return;
+      if (
+        request.method() === "GET" &&
+        request.headers()["next-router-prefetch"] === "1" &&
+        /\/__next\.[\w.-]+\.txt$/.test(url.pathname) &&
+        [...url.searchParams.keys()].join() === "_rsc"
+      )
+        return;
     }
     sent.push(`${request.method()} ${request.url()}`);
   });
@@ -67,10 +93,20 @@ test("contact demo validates every field and never transmits submissions", async
   await expect(message).toHaveValue("");
   await expect(consent).not.toBeChecked();
   expect(sent).toEqual([]);
-  expect(await page.evaluate(() => [JSON.stringify(localStorage), JSON.stringify(sessionStorage), document.cookie])).toEqual(before);
+  expect(
+    await page.evaluate(() => [
+      JSON.stringify(localStorage),
+      JSON.stringify(sessionStorage),
+      document.cookie,
+    ]),
+  ).toEqual(before);
 });
 
-for (const [width, height, popupWidth] of [[1920, 1080, 760], [768, 1024, 640], [390, 844, 342]]) {
+for (const [width, height, popupWidth] of [
+  [1920, 1080, 760],
+  [768, 1024, 640],
+  [390, 844, 342],
+]) {
   test(`contact form and popup fit ${width}px and pass axe`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: "reduce" });
@@ -102,14 +138,28 @@ for (const [width, height, popupWidth] of [[1920, 1080, 760], [768, 1024, 640], 
     const art = main.locator('img[src$=".webp"]:visible');
     await expect(art).toHaveCount(width === 1920 ? 2 : 0);
     for (const image of await art.all()) {
-      await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBeGreaterThan(0);
+      await expect
+        .poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth))
+        .toBeGreaterThan(0);
     }
     const capture = async (state: string, fullPage = true) => {
-      expect(await page.evaluate(() => document.documentElement.scrollWidth === document.documentElement.clientWidth)).toBe(true);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth === document.documentElement.clientWidth,
+        ),
+      ).toBe(true);
       await page.screenshot({ path: testInfo.outputPath(`${state}-${width}.png`), fullPage });
-      expect((await new AxeBuilder({ page }).analyze()).violations.map(({ id, nodes }) => ({ id, targets: nodes.map(({ target }) => target) }))).toEqual([]);
+      expect(
+        (await new AxeBuilder({ page }).analyze()).violations.map(({ id, nodes }) => ({
+          id,
+          targets: nodes.map(({ target }) => target),
+        })),
+      ).toEqual([]);
     };
-    await page.evaluate(() => { window.scrollTo(0, 0); return document.fonts.ready; });
+    await page.evaluate(() => {
+      window.scrollTo(0, 0);
+      return document.fonts.ready;
+    });
     await capture("contact");
     const submit = form.getByRole("button", { name: "Gửi liên hệ" });
     await submit.press("Enter");
@@ -127,7 +177,9 @@ for (const [width, height, popupWidth] of [[1920, 1080, 760], [768, 1024, 640], 
     await capture("contact-popup", false);
     if (width === 390) {
       await page.setViewportSize({ width, height: 240 });
-      await expect.poll(() => dialog.boundingBox().then((box) => box?.height)).toBeLessThanOrEqual(208);
+      await expect
+        .poll(() => dialog.boundingBox().then((box) => box?.height))
+        .toBeLessThanOrEqual(208);
       const home = dialog.getByRole("link", { name: "Về trang chủ" });
       await page.keyboard.press("Shift+Tab");
       await expect(home).toBeFocused();

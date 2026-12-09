@@ -7,7 +7,9 @@ const enter = async (page: Page, path: string) => {
   await page.getByRole("button", { name: "Tôi đủ 18 tuổi", exact: true }).click();
 };
 
-test("mở tìm kiếm bằng bàn phím, giữ focus trong bảng và trả focus khi Escape", async ({ page }) => {
+test("mở tìm kiếm bằng bàn phím, giữ focus trong bảng và trả focus khi Escape", async ({
+  page,
+}) => {
   await enter(page, "/ve-huda/");
   const opener = page.getByRole("button", { name: "Tìm kiếm", exact: true });
   await opener.focus();
@@ -17,7 +19,9 @@ test("mở tìm kiếm bằng bàn phím, giữ focus trong bảng và trả foc
   await page.keyboard.press("Shift+Tab");
   await expect(dialog.getByRole("button", { name: "Đóng tìm kiếm" })).toBeFocused();
   await page.keyboard.press("Shift+Tab");
-  await expect(dialog.getByRole("link", { name: "Tin tức & hoạt động", exact: true })).toBeFocused();
+  await expect(
+    dialog.getByRole("link", { name: "Tin tức & hoạt động", exact: true }),
+  ).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(dialog.getByRole("button", { name: "Đóng tìm kiếm" })).toBeFocused();
   await page.keyboard.press("Escape");
@@ -46,7 +50,13 @@ test("tìm có dấu và không dấu từ overlay, giữ truy vấn khi tải l
 });
 
 test("chuẩn hóa Unicode, chữ đ, hoa/thường và truy vấn rỗng", () => {
-  for (const [input, expected] of [["Huế", "hue"], ["Hue\u0302\u0301", "hue"], ["ĐÀ   NẴNG đậm", "da nang dam"], [" \t\n ", ""], ["", ""]]) {
+  for (const [input, expected] of [
+    ["Huế", "hue"],
+    ["Hue\u0302\u0301", "hue"],
+    ["ĐÀ   NẴNG đậm", "da nang dam"],
+    [" \t\n ", ""],
+    ["", ""],
+  ]) {
     expect(normalizeSearch(input)).toBe(expected);
   }
 });
@@ -58,10 +68,18 @@ test("phân trang sáu kết quả, lọc loại và mở đúng nguồn Về HU
   await expect(results.getByRole("listitem")).toHaveCount(6);
   await expect(pager.getByRole("button", { name: "Trang trước" })).toBeDisabled();
   await pager.getByRole("button", { name: "Trang sau" }).press("Enter");
-  await expect(pager.getByRole("button", { name: "Trang 2" })).toHaveAttribute("aria-current", "page");
-  await expect(results.getByRole("link", { name: "Xem chi tiết: HUDA Ice Blast", exact: true })).toHaveAttribute("href", "/san-pham/huda-ice-blast/");
+  await expect(pager.getByRole("button", { name: "Trang 2" })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+  await expect(
+    results.getByRole("link", { name: "Xem chi tiết: HUDA Ice Blast", exact: true }),
+  ).toHaveAttribute("href", "/san-pham/huda-ice-blast/");
   await pager.getByRole("button", { name: "Trang sau" }).press("Enter");
-  await expect(pager.getByRole("button", { name: "Trang 3" })).toHaveAttribute("aria-current", "page");
+  await expect(pager.getByRole("button", { name: "Trang 3" })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
   await expect(pager.getByRole("button", { name: "Trang sau" })).toBeDisabled();
   const filters = page.getByRole("group", { name: "Loại nội dung" });
   await filters.getByRole("button", { name: "Câu chuyện" }).press("Enter");
@@ -85,7 +103,10 @@ test("tìm mốc lịch sử Về HUDA và mở đúng mục từ gợi ý table
   await enter(page, "/tim-kiem/?q=2011+Carlsberg");
   await expect(page.getByRole("link", { name: /Xem chi tiết: Từ Huế/ })).toBeVisible();
   await page.getByRole("button", { name: "Tìm kiếm", exact: true }).click();
-  await page.getByRole("navigation", { name: "Trang phổ biến" }).getByRole("link", { name: "Đậm tình miền Trung" }).click();
+  await page
+    .getByRole("navigation", { name: "Trang phổ biến" })
+    .getByRole("link", { name: "Đậm tình miền Trung" })
+    .click();
   await expect(page).toHaveURL("/ve-huda/#gia-tri");
   await expect(page.getByRole("heading", { name: "Giá trị", exact: true })).toBeInViewport();
 });
@@ -106,19 +127,28 @@ test("đang tải, lỗi tải dữ liệu tĩnh và thử lại cùng truy vấ
   let aborted = false;
   let recovering = false;
   let failIndex!: () => void;
-  const fault = new Promise<void>((resolve) => { failIndex = resolve; });
+  const fault = new Promise<void>((resolve) => {
+    failIndex = resolve;
+  });
   await page.route("**/_next/static/chunks/*.js", async (route) => {
     if (recovering) return route.continue();
     const response = await route.fetch();
-    if (!(await response.text()).includes("/images/search/brewery.webp")) return route.fulfill({ response });
+    if (!(await response.text()).includes("/images/search/brewery.webp"))
+      return route.fulfill({ response });
     await fault;
     aborted = true;
     await route.abort();
   });
   await enter(page, "/tim-kiem/?q=huda");
-  try { await expect(page.getByText("Đang tải kết quả…")).toBeVisible(); }
-  finally { failIndex(); }
-  await expect(page.getByRole("main").getByRole("alert")).toContainText("Không thể tải kết quả lúc này", { timeout: 15_000 });
+  try {
+    await expect(page.getByText("Đang tải kết quả…")).toBeVisible();
+  } finally {
+    failIndex();
+  }
+  await expect(page.getByRole("main").getByRole("alert")).toContainText(
+    "Không thể tải kết quả lúc này",
+    { timeout: 15_000 },
+  );
   expect(aborted).toBe(true);
   recovering = true;
   await page.getByRole("button", { name: "Thử lại" }).click();
@@ -134,11 +164,20 @@ for (const width of [390, 768, 1920]) {
     const results = page.getByRole("list", { name: "Kết quả tìm kiếm" });
     const cards = results.getByRole("listitem");
     await expect(cards).toHaveCount(6);
-    const [first, second] = await cards.evaluateAll((items) => items.slice(0, 2).map((item) => {
-      const card = item.getBoundingClientRect();
-      const image = item.querySelector("img")!.getBoundingClientRect();
-      return { x: card.x, width: card.width, y: card.y, imageWidth: image.width, imageBottom: image.bottom, copyTop: item.querySelector("div")!.getBoundingClientRect().top };
-    }));
+    const [first, second] = await cards.evaluateAll((items) =>
+      items.slice(0, 2).map((item) => {
+        const card = item.getBoundingClientRect();
+        const image = item.querySelector("img")!.getBoundingClientRect();
+        return {
+          x: card.x,
+          width: card.width,
+          y: card.y,
+          imageWidth: image.width,
+          imageBottom: image.bottom,
+          copyTop: item.querySelector("div")!.getBoundingClientRect().top,
+        };
+      }),
+    );
     expect(first.x).toBe(width === 1920 ? 240 : width === 768 ? 40 : 24);
     expect(first.width).toBe(width === 1920 ? 400 : width === 768 ? 688 : 342);
     expect(first.imageWidth).toBe(width === 768 ? 160 : first.width);
@@ -150,9 +189,14 @@ for (const width of [390, 768, 1920]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     for (const image of await results.locator("img").all()) {
       await image.scrollIntoViewIfNeeded();
-      await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBeGreaterThan(0);
+      await expect
+        .poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth))
+        .toBeGreaterThan(0);
     }
-    await page.evaluate(() => { (document.activeElement as HTMLElement)?.blur(); window.scrollTo(0, 0); });
+    await page.evaluate(() => {
+      (document.activeElement as HTMLElement)?.blur();
+      window.scrollTo(0, 0);
+    });
     await page.screenshot({ path: testInfo.outputPath("results.png"), fullPage: true });
     const opener = page.getByRole("banner").getByRole("button", { name: "Tìm kiếm", exact: true });
     await opener.click();
@@ -161,7 +205,10 @@ for (const width of [390, 768, 1920]) {
     expect((await dialog.boundingBox())!.width).toBeLessThanOrEqual(width);
     const close = dialog.getByRole("button", { name: "Đóng tìm kiếm" });
     expect((await close.boundingBox())!.width).toBeGreaterThanOrEqual(44);
-    expect((await new AxeBuilder({ page }).include('dialog[aria-label="Tìm kiếm"]').analyze()).violations).toEqual([]);
+    expect(
+      (await new AxeBuilder({ page }).include('dialog[aria-label="Tìm kiếm"]').analyze())
+        .violations,
+    ).toEqual([]);
     await page.screenshot({ path: testInfo.outputPath("overlay.png") });
     if (width === 390) await page.setViewportSize({ width, height: 320 });
     await page.keyboard.press("Shift+Tab");

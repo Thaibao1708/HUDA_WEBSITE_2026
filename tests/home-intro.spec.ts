@@ -1,9 +1,13 @@
 import { expect, test } from "@playwright/test";
 
-test("desktop home introduction follows the Figma headline, artwork and milestone layout", async ({ page }) => {
+test("desktop home introduction follows the Figma headline, artwork and milestone layout", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1920, height: 1080 });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.addInitScript(() => localStorage.setItem("huda-age-gate", JSON.stringify({ expiresAt: Date.now() + 60_000 })));
+  await page.addInitScript(() =>
+    localStorage.setItem("huda-age-gate", JSON.stringify({ expiresAt: Date.now() + 60_000 })),
+  );
   await page.goto("/");
 
   const intro = page.getByRole("region", { name: "Về HUDA" });

@@ -40,10 +40,7 @@ export default function AboutPage() {
     <main>
       <section className={styles.hero} aria-labelledby="about-title">
         <picture>
-          <source
-            media="(max-width: 1023px)"
-            srcSet="/images/about-hero-mobile.webp"
-          />
+          <source media="(max-width: 1023px)" srcSet="/images/about-hero-mobile.webp" />
           <Image
             className={styles.heroImage}
             src="/images/about-hero-update.jpg"
@@ -81,14 +78,9 @@ export default function AboutPage() {
         <div className={styles.stories}>
           {stories.map((story, index) => (
             <Reveal key={story.title}>
-              <article
-                className={`${styles.story} ${styles[`story${index + 1}`]}`}
-              >
+              <article className={`${styles.story} ${styles[`story${index + 1}`]}`}>
                 <picture className={styles.storyPicture}>
-                  <source
-                    media="(max-width: 767px)"
-                    srcSet={story.mobileImage}
-                  />
+                  <source media="(max-width: 767px)" srcSet={story.mobileImage} />
                   <Image
                     src={story.image}
                     alt={story.alt}
@@ -112,13 +104,7 @@ export default function AboutPage() {
                       ))}
                     </p>
                   ) : null}
-                  <p
-                    className={
-                      story.milestones ? styles.desktopCopy : undefined
-                    }
-                  >
-                    {story.copy}
-                  </p>
+                  <p className={story.milestones ? styles.desktopCopy : undefined}>{story.copy}</p>
                 </div>
               </article>
             </Reveal>

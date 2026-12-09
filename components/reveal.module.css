@@ -1,9 +1,15 @@
-.visible { animation: reveal 600ms ease; }
+.visible {
+  animation: reveal 600ms ease;
+}
 
 @keyframes reveal {
-  from { transform: translateY(24px); }
+  from {
+    transform: translateY(24px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .visible { animation: none; }
+  .visible {
+    animation: none;
+  }
 }

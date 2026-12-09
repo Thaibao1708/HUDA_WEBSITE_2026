@@ -22,15 +22,22 @@
   font-size: 14px;
 }
 
-.main a { color: var(--primary); text-underline-offset: .2em; }
-.main a:focus-visible, .main h2:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+.main a {
+  color: var(--primary);
+  text-underline-offset: 0.2em;
+}
+.main a:focus-visible,
+.main h2:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
 
 .eyebrow {
   margin: 0;
   color: var(--primary);
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: .12em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -41,7 +48,7 @@
   font-size: clamp(36px, 6.8vw, 88px);
   line-height: 1.1;
   font-weight: 600;
-  letter-spacing: -.035em;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
@@ -51,7 +58,8 @@
   font-size: clamp(16px, 2.4vw, 20px);
 }
 
-.warning, .draft {
+.warning,
+.draft {
   margin: var(--space-6) 0 0;
   padding: var(--space-3) var(--space-6);
   border-radius: var(--radius-1);
@@ -91,16 +99,44 @@
   padding-inline-start: 1.25em;
 }
 
-.contents a { display: inline-block; padding-block: 3px; }
-.sections { max-width: 72ch; }
-.sections section + section { margin-block-start: var(--space-8); padding-block-start: var(--space-6); border-block-start: 1px solid var(--neutral-4); }
-.sections h2 { margin: 0 0 var(--space-3); font-size: clamp(23px, 3vw, 32px); line-height: 1.25; scroll-margin-block-start: var(--space-6); }
-.sections p, .sections ul { margin: 0; }
-.sections ul { padding-inline-start: 1.35em; }
-.sections li + li { margin-block-start: var(--space-2); }
+.contents a {
+  display: inline-block;
+  padding-block: 3px;
+}
+.sections {
+  max-width: 72ch;
+}
+.sections section + section {
+  margin-block-start: var(--space-8);
+  padding-block-start: var(--space-6);
+  border-block-start: 1px solid var(--neutral-4);
+}
+.sections h2 {
+  margin: 0 0 var(--space-3);
+  font-size: clamp(23px, 3vw, 32px);
+  line-height: 1.25;
+  scroll-margin-block-start: var(--space-6);
+}
+.sections p,
+.sections ul {
+  margin: 0;
+}
+.sections ul {
+  padding-inline-start: 1.35em;
+}
+.sections li + li {
+  margin-block-start: var(--space-2);
+}
 
 @media (min-width: 1024px) {
-  .container { width: min(1120px, 85%); }
-  .layout { grid-template-columns: minmax(220px, 260px) minmax(0, 1fr); }
-  .contents { position: sticky; top: var(--space-6); }
+  .container {
+    width: min(1120px, 85%);
+  }
+  .layout {
+    grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
+  }
+  .contents {
+    position: sticky;
+    top: var(--space-6);
+  }
 }

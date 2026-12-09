@@ -16,7 +16,9 @@ export function HeroVideo() {
     if (!reducedMotion.matches) media.play().catch(() => setPlaying(false));
 
     const parallax = () => {
-      media.style.transform = reducedMotion.matches ? "" : `translateY(${Math.min(scrollY * 0.04, 28)}px) scale(1.04)`;
+      media.style.transform = reducedMotion.matches
+        ? ""
+        : `translateY(${Math.min(scrollY * 0.04, 28)}px) scale(1.04)`;
     };
     const onMotionChange = () => {
       if (reducedMotion.matches) media.pause();
@@ -33,10 +35,16 @@ export function HeroVideo() {
   const togglePlaying = async () => {
     if (!video.current) return;
     if (video.current.paused) {
-      try { await video.current.play(); setPlaying(true); }
-      catch { setPlaying(false); }
+      try {
+        await video.current.play();
+        setPlaying(true);
+      } catch {
+        setPlaying(false);
+      }
+    } else {
+      video.current.pause();
+      setPlaying(false);
     }
-    else { video.current.pause(); setPlaying(false); }
   };
 
   const toggleMuted = () => {
@@ -45,13 +53,46 @@ export function HeroVideo() {
     setMuted(video.current.muted);
   };
 
-  return <>
-    <video ref={video} data-testid="hero-video" className={styles.video} src="/video/home-hero-update.mp4" muted loop playsInline poster="/images/home-hero-mobile.webp" onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => { setPlaying(false); setUnavailable(true); }} />
-    <div className={styles.controls} aria-label="Điều khiển video">
-      {unavailable ? <span role="status">Không thể phát video</span> : <>
-        <button type="button" aria-label={playing ? "Tạm dừng video" : "Phát video"} onClick={togglePlaying}>{playing ? "Ⅱ" : "▶"}</button>
-        <button type="button" aria-label={muted ? "Bật âm thanh" : "Tắt âm thanh"} onClick={toggleMuted}>{muted ? "🔇" : "🔊"}</button>
-      </>}
-    </div>
-  </>;
+  return (
+    <>
+      <video
+        ref={video}
+        data-testid="hero-video"
+        className={styles.video}
+        src="/video/home-hero-update.mp4"
+        muted
+        loop
+        playsInline
+        poster="/images/home-hero-mobile.webp"
+        onPlaying={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onError={() => {
+          setPlaying(false);
+          setUnavailable(true);
+        }}
+      />
+      <div className={styles.controls} aria-label="Điều khiển video">
+        {unavailable ? (
+          <span role="status">Không thể phát video</span>
+        ) : (
+          <>
+            <button
+              type="button"
+              aria-label={playing ? "Tạm dừng video" : "Phát video"}
+              onClick={togglePlaying}
+            >
+              {playing ? "Ⅱ" : "▶"}
+            </button>
+            <button
+              type="button"
+              aria-label={muted ? "Bật âm thanh" : "Tắt âm thanh"}
+              onClick={toggleMuted}
+            >
+              {muted ? "🔇" : "🔊"}
+            </button>
+          </>
+        )}
+      </div>
+    </>
+  );
 }

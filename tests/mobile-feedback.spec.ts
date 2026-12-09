@@ -2,22 +2,31 @@ import { expect, test } from "@playwright/test";
 
 test.use({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
 
-test("mobile feedback preserves readable milestones, home artwork, product order and store filters", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("huda-age-gate", JSON.stringify({ expiresAt: Date.now() + 60_000 })));
+test("mobile feedback preserves readable milestones, home artwork, product order and store filters", async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    localStorage.setItem("huda-age-gate", JSON.stringify({ expiresAt: Date.now() + 60_000 })),
+  );
   await page.goto("/ve-huda/");
 
-  const milestone = page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Dấu mốc" }) });
-  const lines = await milestone.getByText("Carlsberg sở hữu toàn bộ cổ phần.", { exact: false }).first().evaluate((row) => {
-    const text = document.createTreeWalker(row, NodeFilter.SHOW_TEXT);
-    let node: Node | null;
-    while ((node = text.nextNode())) {
-      if (!node.textContent?.includes("Carlsberg sở hữu")) continue;
-      const range = document.createRange();
-      range.selectNodeContents(node);
-      return Array.from(range.getClientRects(), ({ left }) => left);
-    }
-    return [];
-  });
+  const milestone = page
+    .getByRole("article")
+    .filter({ has: page.getByRole("heading", { name: "Dấu mốc" }) });
+  const lines = await milestone
+    .getByText("Carlsberg sở hữu toàn bộ cổ phần.", { exact: false })
+    .first()
+    .evaluate((row) => {
+      const text = document.createTreeWalker(row, NodeFilter.SHOW_TEXT);
+      let node: Node | null;
+      while ((node = text.nextNode())) {
+        if (!node.textContent?.includes("Carlsberg sở hữu")) continue;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        return Array.from(range.getClientRects(), ({ left }) => left);
+      }
+      return [];
+    });
   expect.soft(lines).toHaveLength(2);
   expect.soft(lines[0]).toBeCloseTo(lines[1]);
 
@@ -33,8 +42,16 @@ test("mobile feedback preserves readable milestones, home artwork, product order
   for (const image of await artwork.all()) {
     await image.scrollIntoViewIfNeeded();
     expect.soft((await image.boundingBox())?.width).toBeGreaterThan(140);
-    expect.soft(await image.evaluate((element) => getComputedStyle(element).clipPath)).not.toBe("none");
-    expect.soft(await image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
+    expect
+      .soft(await image.evaluate((element) => getComputedStyle(element).clipPath))
+      .not.toBe("none");
+    expect
+      .soft(
+        await image.evaluate(
+          (element: HTMLImageElement) => element.complete && element.naturalWidth > 0,
+        ),
+      )
+      .toBe(true);
   }
 
   const products = page.getByRole("region", { name: "Sản phẩm nổi bật" }).getByRole("article");
@@ -43,7 +60,10 @@ test("mobile feedback preserves readable milestones, home artwork, product order
     const title = (await product.getByRole("heading").boundingBox())!;
     const specs = (await product.getByText(/vol/).boundingBox())!;
     const image = (await product.getByRole("img").boundingBox())!;
-    const copy = (await product.locator("p").filter({ visible: true, hasNotText: /vol/ }).boundingBox())!;
+    const copy = (await product
+      .locator("p")
+      .filter({ visible: true, hasNotText: /vol/ })
+      .boundingBox())!;
     const action = (await product.getByRole("link", { name: /Xem chi tiết/ }).boundingBox())!;
     expect.soft(image.height).toBeCloseTo(404);
     expect.soft(title.y + title.height).toBeLessThanOrEqual(specs.y);
@@ -59,12 +79,14 @@ test("mobile feedback preserves readable milestones, home artwork, product order
   await expect.soft(heading).toHaveCSS("font-size", "56px");
   await expect.soft(heading).toHaveCSS("font-weight", "400");
   expect.soft((await heading.boundingBox())?.height).toBeLessThan(130);
-  const boxes = await Promise.all([
-    heading,
-    filters.getByRole("combobox", { name: "Chọn tỉnh / thành phố" }),
-    filters.getByRole("combobox", { name: "Chọn quận / huyện" }),
-    filters.getByRole("button", { name: "Tìm điểm bán" }),
-  ].map(async (control) => (await control.boundingBox())!));
+  const boxes = await Promise.all(
+    [
+      heading,
+      filters.getByRole("combobox", { name: "Chọn tỉnh / thành phố" }),
+      filters.getByRole("combobox", { name: "Chọn quận / huyện" }),
+      filters.getByRole("button", { name: "Tìm điểm bán" }),
+    ].map(async (control) => (await control.boundingBox())!),
+  );
   for (let i = 1; i < boxes.length; i++) {
     expect.soft(boxes[i].y - boxes[i - 1].y - boxes[i - 1].height).toBeCloseTo(20);
   }
