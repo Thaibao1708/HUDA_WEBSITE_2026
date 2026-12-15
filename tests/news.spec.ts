@@ -56,12 +56,12 @@ test("Mới nhất shows the latest matching article first and sorts the remaini
   ).toHaveAttribute("href", "/tin-tuc/huda-festival-hue-2024/");
   await expect(page.getByRole("region", { name: "Danh sách tin" }).getByRole("heading")).toHaveText(
     [
-      "Quẩy tung sóng hè tại HUDA Beach Water Fest 2026",
+      "Quẩy tung sóng hè tại HUDA Beach Water Fest",
       "Đêm nhạc Cố đô cùng HUDA Wonderverse 2026",
       "Cháy hết mình với Lễ hội bóng đá biển HUDA",
       "HUDA mang Tết sum vầy đến bà con miền Trung",
       "Rực nắng cuộc vui với HUDA Sun Carnival",
-      "HUDA Ice Blast – Cú bứt phá mát lạnh từ Huế 2018",
+      "HUDA Ice Blast – Cú bứt phá mát lạnh từ Huế",
     ],
   );
   await page.getByRole("button", { name: "Cộng đồng" }).click();

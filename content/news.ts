@@ -20,7 +20,7 @@ export const news = [
   {
     slug: "huda-beach-water-fest-2026",
     title: "HUDA Beach Water Fest 2026 Đón sóng, bung hết chất hè",
-    cardTitle: "Quẩy tung sóng hè tại HUDA Beach Water Fest 2026",
+    cardTitle: "Quẩy tung sóng hè tại HUDA Beach Water Fest",
     category: "Sự kiện",
     image: "beach-water",
     date: "2026-08-03",
@@ -36,7 +36,7 @@ export const news = [
   {
     slug: "huda-ice-blast-2018",
     title: "HUDA ICE BLAST – Làn gió mát lạnh ra mắt tại Huế 2018",
-    cardTitle: "HUDA Ice Blast – Cú bứt phá mát lạnh từ Huế 2018",
+    cardTitle: "HUDA Ice Blast – Cú bứt phá mát lạnh từ Huế",
     category: "Sự kiện",
     image: "ice-blast",
     date: "2026-04-28",
