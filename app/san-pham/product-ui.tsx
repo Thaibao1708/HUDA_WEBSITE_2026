@@ -47,7 +47,7 @@ export function ProductImage({
   const base = `/images/catalog/${product.slug}`;
   const artwork = `${base}-${format === "Chai" ? "bottle" : "list"}.webp`;
   return (
-    <picture className={styles.packshot}>
+    <picture className={styles.packshot} data-depth>
       {!format && (
         <source media="(min-width: 1024px)" srcSet={detail ? `${base}-detail.webp` : artwork} />
       )}

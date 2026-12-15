@@ -600,3 +600,80 @@
     height: 260px;
   }
 }
+
+/* Hiệu ứng chiều sâu cho ảnh sản phẩm. Tắt khi người dùng bật "giảm chuyển động".
+   Chỉ dùng scale/rotate khi ảnh đi vào màn hình để ảnh không tràn khỏi khung. */
+@media (prefers-reduced-motion: no-preference) {
+  .listCard .packshot img,
+  .detail .packshot img,
+  .relatedImage img {
+    transition:
+      transform 0.35s ease-out,
+      filter 0.35s ease-out;
+  }
+  .detail .packshot img {
+    animation: bottle-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  .detailCopy > * {
+    animation: copy-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  .detailCopy > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .detailCopy > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .detailCopy > :nth-child(4) {
+    animation-delay: 0.24s;
+  }
+  .detailCopy > :nth-child(5) {
+    animation-delay: 0.32s;
+  }
+
+  @supports (animation-timeline: view()) {
+    .listCard .packshot img {
+      animation: bottle-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+    .heroImage img {
+      animation: hero-drift linear both;
+      animation-timeline: view();
+      animation-range: exit;
+    }
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .listCard [data-depth]:hover img,
+  .detail [data-depth]:hover img,
+  .relatedImage[data-depth]:hover img {
+    transform: perspective(900px) translateY(-12px) scale(1.05) rotateX(var(--tilt-x, 0deg))
+      rotateY(var(--tilt-y, 0deg));
+    filter: drop-shadow(0 28px 18px rgb(0 0 0 / 24%));
+  }
+}
+
+@keyframes bottle-in {
+  from {
+    scale: 0.86;
+    rotate: -5deg;
+  }
+}
+@keyframes bottle-settle {
+  from {
+    scale: 0.82;
+    rotate: 6deg;
+  }
+}
+@keyframes copy-in {
+  from {
+    translate: 0 22px;
+  }
+}
+@keyframes hero-drift {
+  to {
+    translate: 0 70px;
+    scale: 1.12;
+  }
+}

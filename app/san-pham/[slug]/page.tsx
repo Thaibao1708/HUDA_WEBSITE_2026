@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { ProductDepth } from "@/components/ui/product-depth";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ProductBreadcrumb, ProductChips, ProductImage, ProductLink } from "../product-ui";
@@ -35,6 +36,7 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
 
   return (
     <div className={styles.page}>
+      <ProductDepth />
       <SiteHeader variant="light" />
       <main className={styles.container}>
         <div className={styles.detailBreadcrumb}>
@@ -104,7 +106,7 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
           <div className={styles.relatedGrid}>
             {related.map((item) => (
               <article className={styles.relatedCard} key={item.slug}>
-                <div className={styles.relatedImage}>
+                <div className={styles.relatedImage} data-depth>
                   <Image
                     src={`/images/catalog/${item.slug}-mobile.webp`}
                     width={item.packaging === "Lon" ? 341 : 240}

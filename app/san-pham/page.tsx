@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ProductDepth } from "@/components/ui/product-depth";
 import { Reveal } from "@/components/ui/reveal";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -45,6 +46,7 @@ export default function ProductList() {
   const variants = products.filter(({ slug }) => slug === "huda-gold" || slug === "huda-ice-twist");
   return (
     <div className={styles.page}>
+      <ProductDepth />
       <SiteHeader variant="catalog" />
       <main>
         <section className={styles.hero} aria-labelledby="catalog-title">

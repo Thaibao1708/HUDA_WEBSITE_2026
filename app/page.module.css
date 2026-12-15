@@ -1116,3 +1116,26 @@
     border-radius: 35px;
   }
 }
+
+/* Chai "Sản phẩm nổi bật" tiến lại gần khi cuộn tới, đổ bóng khi rê chuột. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .productArt img {
+      animation: product-approach linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .productGrid article:hover .productArt img {
+    filter: drop-shadow(0 24px 18px rgb(0 0 0 / 26%));
+  }
+}
+
+@keyframes product-approach {
+  from {
+    scale: 0.82;
+  }
+}
