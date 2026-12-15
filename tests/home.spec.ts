@@ -122,7 +122,7 @@ test("home exposes Figma sections and accessible video controls", async ({ page 
   }
 
   const video = page.getByTestId("hero-video");
-  await expect(video).toHaveAttribute("src", "/video/home-hero-update.mp4");
+  await expect(video).toHaveAttribute("src", "/video/home-hero-2026.mp4");
   await expect(video).toHaveJSProperty("videoWidth", 1920);
   await expect(video).toHaveJSProperty("muted", true);
   await expect(video).toHaveAttribute("loop", "");
@@ -231,7 +231,7 @@ test("reduced motion prevents autoplay but allows manual playback", async ({ pag
 });
 
 test("unavailable video leaves the hero usable", async ({ page }) => {
-  await page.route("**/video/home-hero-update.mp4", (route) => route.abort());
+  await page.route("**/video/home-hero-2026.mp4", (route) => route.abort());
   await page.getByRole("button", { name: adult }).click();
   const video = page.getByTestId("hero-video");
   await expect

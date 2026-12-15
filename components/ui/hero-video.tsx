@@ -59,7 +59,7 @@ export function HeroVideo() {
         ref={video}
         data-testid="hero-video"
         className={styles.video}
-        src="/video/home-hero-update.mp4"
+        src="/video/home-hero-2026.mp4"
         muted
         loop
         playsInline

@@ -10,12 +10,12 @@ test("news filters respond to keyboard and recover from an empty result", async 
     "aria-pressed",
     "true",
   );
-  const featured = page.getByRole("heading", { name: "HUDA – Huế Wonderverse Music Fest 2026" });
+  const featured = page.getByRole("heading", { name: "Đêm nhạc Cố đô cùng HUDA Wonderverse 2026" });
   await expect(featured).toBeVisible();
   await filters.getByRole("button", { name: "Sự kiện" }).click();
   await expect(featured).toBeVisible();
   await expect(
-    page.getByRole("link", { name: /Hành trình ý nghĩa HUDA trao quà Tết miền Trung/ }),
+    page.getByRole("link", { name: /HUDA mang Tết sum vầy đến bà con miền Trung/ }),
   ).toHaveCount(0);
 
   const community = filters.getByRole("button", { name: "Cộng đồng" });
@@ -25,7 +25,7 @@ test("news filters respond to keyboard and recover from an empty result", async 
   await expect(community).toHaveCSS("outline-style", "solid");
   await expect(featured).toHaveCount(0);
   await expect(
-    page.getByRole("link", { name: /Hành trình ý nghĩa HUDA trao quà Tết miền Trung/ }),
+    page.getByRole("link", { name: /HUDA mang Tết sum vầy đến bà con miền Trung/ }),
   ).toBeVisible();
 
   await page.keyboard.press("Tab");
@@ -56,16 +56,16 @@ test("Mới nhất shows the latest matching article first and sorts the remaini
   ).toHaveAttribute("href", "/tin-tuc/huda-festival-hue-2024/");
   await expect(page.getByRole("region", { name: "Danh sách tin" }).getByRole("heading")).toHaveText(
     [
-      "Đại nhạc hội biển sôi động HUDA Beach Water Fest 2026",
-      "HUDA – Huế Wonderverse Music Fest 2026",
-      "Khuấy động mùa hè cùng Lễ hội bóng đá biển Huda",
-      "Hành trình ý nghĩa HUDA trao quà Tết miền Trung",
-      "Đại tiệc mùa hè bùng nổ HUDA Sun Carnival 2025",
-      "Dòng bia HUDA Ice Blast chính thức ra mắt tại Huế 2018",
+      "Quẩy tung sóng hè tại HUDA Beach Water Fest 2026",
+      "Đêm nhạc Cố đô cùng HUDA Wonderverse 2026",
+      "Cháy hết mình với Lễ hội bóng đá biển HUDA",
+      "HUDA mang Tết sum vầy đến bà con miền Trung",
+      "Rực nắng cuộc vui với HUDA Sun Carnival 2025",
+      "HUDA Ice Blast – Cú bứt phá mát lạnh từ Huế 2018",
     ],
   );
   await page.getByRole("button", { name: "Cộng đồng" }).click();
-  await expect(page.getByRole("region", { name: /quà Tết miền Trung/ })).toBeVisible();
+  await expect(page.getByRole("region", { name: /Tết sum vầy/ })).toBeVisible();
   await expect(page.getByRole("region", { name: "Danh sách tin" })).toHaveCount(0);
 });
 
@@ -74,12 +74,12 @@ test("featured story, related story and direct article refresh use static routes
 }) => {
   await page.goto("/tin-tuc/");
   await page.getByRole("button", { name: "Tôi đủ 18 tuổi" }).click();
-  const featured = page.getByRole("region", { name: "HUDA – Huế Wonderverse Music Fest 2026" });
+  const featured = page.getByRole("region", { name: "Đêm nhạc Cố đô cùng HUDA Wonderverse 2026" });
   await expect(featured.getByRole("link")).toHaveCount(1);
   await featured.getByRole("link", { name: /Wonderverse.*Đọc bài viết/ }).press("Enter");
   const title = page.getByRole("heading", {
     level: 1,
-    name: "HUDA Wonderverse 2026 Hòa nhịp cùng Cố đô",
+    name: "HUDA Wonderverse 2026 Đánh thức nhịp đêm Cố đô",
   });
   await expect(title).toBeVisible();
   expect((await page.reload())?.status()).toBe(200);

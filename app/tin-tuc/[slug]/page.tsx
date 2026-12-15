@@ -13,7 +13,7 @@ const relatedCards = [
   },
   {
     slug: "huda-trao-qua-tet-mien-trung",
-    title: "HUDA trao quà Tết miền Trung",
+    title: "HUDA trao Tết sum vầy",
     summary: "Hành trình đồng hành và sẻ chia cùng cộng đồng.",
   },
   {
