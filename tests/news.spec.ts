@@ -52,16 +52,16 @@ test("Mới nhất shows the latest matching article first and sorts the remaini
   await page.keyboard.press("End");
   await expect(sort).toHaveValue("latest");
   await expect(
-    page.getByRole("region", { name: /Thắp lửa cuộc vui/ }).getByRole("link"),
+    page.getByRole("region", { name: /Cụng ly rực rỡ/ }).getByRole("link"),
   ).toHaveAttribute("href", "/tin-tuc/huda-festival-hue-2024/");
   await expect(page.getByRole("region", { name: "Danh sách tin" }).getByRole("heading")).toHaveText(
     [
-      "Đón sóng mát, quẩy hết mình cùng HUDA Beach Water Fest",
+      "Quẩy tung sóng hè tại HUDA Beach Water Fest 2026",
       "Đêm nhạc Cố đô cùng HUDA Wonderverse 2026",
       "Cháy hết mình với Lễ hội bóng đá biển HUDA",
       "HUDA mang Tết sum vầy đến bà con miền Trung",
-      "Rực nắng cuộc vui với HUDA Sun Carnival 2025",
-      "HUDA Ice Blast – Đánh thức cơn sảng khoái mát lạnh",
+      "Rực nắng cuộc vui với HUDA Sun Carnival",
+      "HUDA Ice Blast – Cú bứt phá mát lạnh từ Huế 2018",
     ],
   );
   await page.getByRole("button", { name: "Cộng đồng" }).click();
