@@ -1,7 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
+import { contacts } from "@/content/contact";
 import { footerColumns } from "@/content/navigation";
 import styles from "./site-footer.module.css";
+
+// [chữ hiển thị ở chân trang, nhãn của dòng tương ứng trong content/contact.ts]
+const footerContact = [
+  ["Địa chỉ", "Địa chỉ"],
+  ["Hotline", "Điện thoại trụ sở Huế"],
+  ["Email", "Email"],
+] as const;
 
 export function SiteFooter() {
   return (
@@ -29,6 +37,22 @@ export function SiteFooter() {
             </section>
           ))}
         </nav>
+        <section className={styles.contact} aria-labelledby="footer-contact">
+          <h2 id="footer-contact">Liên hệ</h2>
+          <dl>
+            {footerContact.map(([label, source]) => {
+              const entry = contacts.find(([name]) => name === source);
+              if (!entry) return null;
+              const [, value, href] = entry;
+              return (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{href ? <a href={href}>{value}</a> : value}</dd>
+                </div>
+              );
+            })}
+          </dl>
+        </section>
       </div>
       <div className={styles.legal}>
         <div className={styles.age}>
